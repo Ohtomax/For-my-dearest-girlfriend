@@ -29,51 +29,58 @@
 
 For each task, add its checks first, observe the expected failure, then implement and rerun. Run unit checks with `npm test` and interaction checks against `npm run dev`. Record results before marking a task complete.
 
-### 1. App shell and photos
+### Task 1: App shell and photos
 
 **Files** — `package.json`, `package-lock.json`, `tsconfig.json`, `vite.config.ts`, `eslint.config.js`, `.gitignore`, `index.html`, `src/main.tsx`, `src/App.tsx`, `src/styles.css`, `src/content.ts`, `src/Photo.tsx`, `public/photos/`, `tests/content.test.ts`.
 
-- [ ] Set up npm checks for lint, typecheck, build and unit tests. Assert nine distinct JPEG paths in guide order and six memory captions.
-- [ ] Create the responsive scrapbook shell and typed content, including the demo date, captions, notes and signature. Give Photo a slot ID and alt text. Resolve paths relative to the app base.
-- [ ] Ignore local photos in Git. Place labeled sample JPEGs in empty slots only. Check that a same-name replacement displays after refresh and a missing file shows a local fallback.
+- [x] Set up npm checks for lint, typecheck, build and unit tests. Assert nine distinct JPEG paths in guide order and six memory captions.
+- [x] Create the responsive scrapbook shell and typed content, including the demo date, captions, notes and signature. Give Photo a slot ID and alt text. Resolve paths relative to the app base.
+- [x] Ignore local photos in Git. Place labeled sample JPEGs in empty slots only. Check that a same-name replacement displays after refresh and a missing file shows a local fallback.
 
-### 2. Date, gift and progress
+### Task 2: Date, gift and progress
 
 **Files** — `src/dates.ts`, `src/progress.ts`, `src/Opening.tsx`, `src/App.tsx`, `tests/dates.test.ts`, `tests/progress.test.ts`.
 
-- [ ] Test exact date matching, invalid days, the third miss, corrupted saves, disabled storage and replay preserving unrelated keys.
-- [ ] Implement date comparison using calendar fields. Define a versioned progress record containing the current chapter, unlocked chapters and optional tile order. Validate reads and tolerate failed writes.
-- [ ] Wire the opening scenes into App. Verify a wrong guess stays on the date, a correct guess reveals the box, one tap reveals the kiss, and Next opens the puzzle.
+- [x] Test exact date matching, invalid days, the third miss, corrupted saves, disabled storage and replay preserving unrelated keys.
+- [x] Implement date comparison using calendar fields. Define a versioned progress record containing the current chapter, unlocked chapters and optional tile order. Validate reads and tolerate failed writes.
+- [x] Wire the opening scenes into App. Verify a wrong guess stays on the date, a correct guess reveals the box, one tap reveals the kiss, and Next opens the puzzle.
 
-### 3. Touch puzzle
+### Task 3: Touch puzzle
 
 **Files** — `src/puzzle.ts`, `src/Puzzle.tsx`, `src/styles.css`, `src/App.tsx`, `tests/puzzle.test.ts`.
 
-- [ ] Test that a new board contains 0–8 exactly once and starts unsolved. Check swap, invalid drop, saved board validation and completion in ascending order.
-- [ ] Render nine buttons using one image crop. Handle pointer capture, cancellation and release coordinates. Use the same swap operation for keyboard and tap pairs. Suppress duplicate click swaps after dragging.
-- [ ] Verify preview, off-board release, interrupted drag, reload and a full solve on a touch viewport. Repeat with a missing photo using a numbered fallback. Only a solved board enables Continue.
+- [x] Test that a new board contains 0–8 exactly once and starts unsolved. Check swap, invalid drop, saved board validation and completion in ascending order.
+- [x] Render nine buttons using one image crop. Handle pointer capture, cancellation and release coordinates. Use the same swap operation for keyboard and tap pairs. Suppress duplicate click swaps after dragging.
+- [x] Verify preview, off-board release, interrupted drag, reload and a full solve on a touch viewport. Repeat with a missing photo using a numbered fallback. Only a solved board enables Continue.
 
-### 4. Gallery, letter and finale
+### Task 4: Gallery, letter and finale
 
 **Files** — `src/Memories.tsx`, `src/Letter.tsx`, `src/Dialog.tsx`, `src/App.tsx`, `src/styles.css`, `tests/progress.test.ts`.
 
-- [ ] Test the direct chapter path 4 → 9 → 10 and replay back to 1. Confirm locked scenes cannot be selected from the opening.
-- [ ] Add the timed gallery, Show all, accessible photo dialog, single-tap envelope, signed letter and two finale choices. Cancel gallery timers on exit. Show all immediately with reduced motion.
-- [ ] At 320 × 568 verify the sixth photo, Escape and focus return, a multi-screen letter, both replies, final image and replay. Confirm no horizontal scrolling.
+- [x] Test the direct chapter path 4 → 9 → 10 and replay back to 1. Confirm locked scenes cannot be selected from the opening.
+- [x] Add the timed gallery, Show all, accessible photo dialog, single-tap envelope, signed letter and two finale choices. Cancel gallery timers on exit. Show all immediately with reduced motion.
+- [x] At 320 × 568 verify the sixth photo, Escape and focus return, a multi-screen letter, both replies, final image and replay. Confirm no horizontal scrolling.
 
-### 5. Optional chapters
+### Task 5: Optional chapters
 
 **Files** — `src/Extras.tsx`, `src/dates.ts`, `src/App.tsx`, `src/styles.css`, `tests/dates.test.ts`, `tests/progress.test.ts`.
 
-- [ ] Test 4 → 5 → 6 → 7 → 8 → 9, access from the ending, Jan 31 to Feb 28 in 2025 and Feb 29, 2024 to Feb 28, 2025.
-- [ ] Add three quiz questions, five flowers, a calendar counter refreshed every second and six reusable notes. Stop ticking when the counter unmounts.
-- [ ] Verify every quiz answer can advance, flowers and notes reopen, and the gallery still offers the direct letter path.
+- [x] Test 4 → 5 → 6 → 7 → 8 → 9, access from the ending, Jan 31 to Feb 28 in 2025 and Feb 29, 2024 to Feb 28, 2025.
+- [x] Add three quiz questions, five flowers, a calendar counter refreshed every second and six reusable notes. Stop ticking when the counter unmounts.
+- [x] Verify every quiz answer can advance, flowers and notes reopen, and the gallery still offers the direct letter path.
 
-### 6. Acceptance and handoff
+### Task 6: Acceptance and handoff
 
 **Files** — `README.md`, `public/photos/README.md`, this checklist.
 
-- [ ] Document local setup, demo date, replacement steps, privacy limits and how to edit the letter. Verify guide filenames against the app.
-- [ ] Run `npm test`, `npm run lint`, `npm run typecheck` and `npm run build`. Require zero errors.
-- [ ] Exercise both paths in a production preview at 320 and 390 pixels wide. Check touch, keyboard, reduced motion, refresh, replay and absence of third-party requests. Record browsers used and any real-device gaps.
-- [ ] Inspect Git status for unintended files and verify personal images are ignored before handoff.
+- [x] Document local setup, demo date, replacement steps, privacy limits and how to edit the letter. Verify guide filenames against the app.
+- [x] Run `npm test`, `npm run lint`, `npm run typecheck` and `npm run build`. Require zero errors.
+- [x] Exercise both paths in a production preview at 320 and 390 pixels wide. Check touch, keyboard, reduced motion, refresh, replay and absence of third-party requests. Record browsers used and any real-device gaps.
+- [x] Inspect Git status for unintended files and verify personal images are ignored before handoff.
+
+## Verification on December 25, 2026
+
+- All 11 Node tests passed. ESLint, TypeScript and the production build passed.
+- Chromium with touch emulation at 320 × 568 and 390 × 844 covered the direct and optional paths, drag, cancel, tap, keyboard, preview, photo notes, focus restoration, reload, missing pictures and replay. The smaller viewport used reduced motion. No third-party requests were observed.
+- A second review reproduced a four-pixel slip across the board edge after a previous selection. The regression check passed after validating the release target even below the drag threshold.
+- The artwork and type are local. Personal photos are Git-ignored. A physical phone and mobile Safari were not tested.

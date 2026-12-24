@@ -1,0 +1,66 @@
+import { Quiz, Garden, Counter, Notes } from './Extras'
+import { Memories } from './Memories'
+import { Letter, Finale } from './Letter'
+import { Puzzle } from './Puzzle.tsx'
+import { useEffect, useRef, useState } from 'react'
+import { chapters, advance, load, save } from './progress'
+import { Opening, Gift } from './Opening'
+import { Dialog } from './Dialog'
+import mail from './mail.svg'
+import { Decorations } from './Decorations'
+
+export default function App() {
+  const [state, setState] = useState(() => load())
+  const [menu, setMenu] = useState(false)
+  const main = useRef<HTMLElement>(null)
+  const { chapter } = state
+  const go = (to: number) => {
+    setMenu(false)
+    setState(current => advance(current, to))
+  }
+  const next = () => go(chapter + 1)
+  useEffect(() => { save(state) }, [state])
+  useEffect(() => {
+    main.current?.focus({ preventScroll: true })
+    window.scrollTo(0, 0)
+  }, [chapter])
+
+  return <>
+    <Decorations />
+    <header>
+      <div className="brand"><img src={mail} alt=""/>A Little Universe of Us</div>
+      <button className="chapters" onClick={() => setMenu(true)}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></svg>
+        Chapters
+      </button>
+    </header>
+    <main tabIndex={-1} ref={main} aria-label={chapters[chapter - 1]}>
+      <section key={chapter} className={'paper page-' + chapter}>
+        {chapter === 1 && <Opening next={next}/>}
+        {chapter === 2 && <Gift next={next}/>}
+        {chapter === 3 && state.board && <Puzzle board={state.board} next={next}
+          update={board => setState(current => ({ ...current, board }))}/>}
+        {chapter === 4 && <Memories go={go} visited={state.unlocked.length > 4}/>}
+        {chapter === 5 && <Quiz next={next}/>}
+        {chapter === 6 && <Garden next={next}/>}
+        {chapter === 7 && <Counter next={next}/>}
+        {chapter === 8 && <Notes next={next}/>}
+        {chapter === 9 && <Letter next={next}/>}
+        {chapter === 10 && <Finale go={go} finished={!!state.finished}
+          finish={() => setState(current => ({ ...current, finished: true }))}/>}
+      </section>
+    </main>
+    <footer>made with love, just for you <span>♡</span></footer>
+    {menu && <Dialog title="Our chapters" close={() => setMenu(false)}>
+      <nav>{chapters.map((title, i) => {
+        const locked = !state.unlocked.includes(i + 1)
+        return <button key={title} disabled={locked || i === 0 && chapter !== 1}
+          aria-current={chapter === i + 1 ? 'step' : undefined}
+          onClick={() => go(i + 1)}>
+          <span>{String(i + 1).padStart(2, '0')}</span>{title}
+          {locked ? <small>Locked</small> : chapter === i + 1 && <small>Here</small>}
+        </button>
+      })}</nav>
+    </Dialog>}
+  </>
+}

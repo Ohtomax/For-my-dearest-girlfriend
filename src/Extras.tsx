@@ -1,0 +1,90 @@
+import { useEffect, useState } from 'react'
+import { notes, quiz, reasons, story } from './content'
+import { elapsed } from './dates'
+import { Dialog } from './Dialog'
+import { Envelope } from './Memories'
+import mail from './mail.svg'
+import bears from './bears.svg'
+
+type Props = { next: () => void }
+
+export function Quiz({ next }: Props) {
+  const [index, setIndex] = useState(0)
+  const [answer, setAnswer] = useState('')
+  const item = quiz[index]
+  function proceed() {
+    if (index === quiz.length - 1) return next()
+    setIndex(index + 1)
+    setAnswer('')
+  }
+  return <>
+    <p className="hand">Just us · {index + 1} of {quiz.length}</p>
+    <h1 aria-live="polite">{item.question}</h1>
+    {item.answers.map(text => <button key={text} className="secondary" aria-pressed={text === answer}
+      onClick={() => setAnswer(text)}>{text}</button>)}
+    {answer && <>
+      <p className="hand" role="status">{item.reply}</p>
+      <button className="primary" onClick={proceed}>Continue</button>
+    </>}
+  </>
+}
+
+export function Garden({ next }: Props) {
+  const [active, setActive] = useState<number>()
+  const [bloomed, setBloomed] = useState<number[]>([])
+  return <>
+    <h1>Little things <em>I love</em></h1>
+    <p className="intro">Pick a flower to see what I love about you.</p>
+    <div className="garden">{reasons.map((reason, i) =>
+      <button key={reason} aria-label={'Flower ' + (i + 1)} aria-pressed={active === i}
+        className={bloomed.includes(i) ? 'bloomed' : ''}
+        onClick={() => {
+          setActive(i)
+          if (!bloomed.includes(i)) setBloomed([...bloomed, i])
+        }}>
+        <svg viewBox="0 0 64 112" aria-hidden="true">
+          <path d="M32 110V35M32 95Q7 84 7 62Q31 69 32 95M32 86Q53 78 56 58Q35 63 32 86" fill="#98b47a" stroke="#567652"/>
+          <g>{[0,72,144,216,288].map(angle =>
+            <ellipse key={angle} transform={'rotate(' + angle + ' 32 32)'} cx="32" cy="18" rx="11" ry="15"/>)}
+            <circle cx="32" cy="32" r="9" fill="#ffd67a"/>
+          </g>
+        </svg>
+      </button>)}</div>
+    {active !== undefined && <p className="hand" role="status">{reasons[active]}</p>}
+    <button className="primary" onClick={next}>Continue</button>
+  </>
+}
+
+export function Counter({ next }: Props) {
+  const [now, setNow] = useState(() => new Date())
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(new Date()), 1000)
+    return () => window.clearInterval(timer)
+  }, [])
+  const values = elapsed(story.start, now)
+  return <>
+    <img src={bears} className="bears" alt=""/>
+    <h1>Our time <em>together</em></h1>
+    <div className="counter" role="timer">
+      {['Years','Months','Days','Hours','Minutes','Seconds'].map((label, i) =>
+        <div key={label}><strong>{String(values[i]).padStart(2,'0')}</strong>{label}</div>)}
+    </div>
+    <p className="hand">And counting… ♡</p>
+    <button className="primary" onClick={next}>Continue</button>
+  </>
+}
+
+export function Notes({ next }: Props) {
+  const [note, open] = useState<number>()
+  return <>
+    <h1>Open <em>when…</em></h1>
+    <p className="intro">A few little letters to come back to.</p>
+    <div className="notes">
+      {notes.map(([title], i) => <button key={title} onClick={() => open(i)}><img src={mail} alt=""/>{title}</button>)}
+    </div>
+    {note !== undefined && <Dialog title={notes[note][0]} close={() => open(undefined)}>
+      <p className="hand">{notes[note][1]}</p>
+    </Dialog>}
+    <Envelope open={next}/>
+  </>
+}

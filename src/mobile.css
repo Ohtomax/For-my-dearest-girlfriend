@@ -1,0 +1,45 @@
+@media(max-width: 1030px) {
+  .snapshot { right: calc(50% + 300px) }
+  .plane { left: calc(50% + 276px) }
+  .envelope { left: calc(50% + 304px) }
+  .flowers { right: calc(50% + 277px) }
+}
+@media(max-width: 640px) {
+  header { padding: 15px 5% }
+  .brand { font-size: clamp(18px, 5.65vw, 27px); gap: 6px }
+  .brand img { width: 8vw }
+  .chapters { padding: 0 11px; font-size: 12px; gap: 6px }
+  .chapters svg { width: 16px }
+  footer { font-size: 20px; padding: 14px 0 24px }
+  .desk { background-size: auto, 32px 32px, 32px 32px, auto }
+  .desk i { font-size: 32px !important }
+  main { padding: 24px 14px 10px }
+  .paper { padding: 39px clamp(24px,7vw,38px) 30px }
+  .paper::before { inset: 8px }
+  .paper::after { width: 110px; height: 30px; top: -14px }
+  .page-1 { padding-bottom: 20px }
+  .bears { width: 72% }
+  h1 { font-size: clamp(26px, 8.2vw, 39px) }
+  .opening h1 { font-size: clamp(27px, 8.8vw, 42px) }
+  .selectors { gap: 6px; margin-top: 26px }
+  .selectors label::after { right: 11px; width: 6px; height: 6px }
+  select { height: 48px; font-size: 16px; padding: 0 17px 0 9px }
+  .primary { margin-top: 18px; font-size: 16px; min-height: 50px }
+  .hint { margin-top: 10px }
+}
+@media(max-width: 365px) {
+  .brand img { display: none }
+  select { padding-left: 6px; font-size: 14px }
+  .selectors { grid-template-columns: 1.45fr .8fr 1fr }
+}
+@media(max-height: 670px) {
+  header { padding-block: 9px }
+  main { padding-block: 18px 8px }
+  .page-1 { padding-block: 26px 12px }
+  .bears { max-height: 112px; object-fit: contain; margin-bottom: 12px }
+  .selectors { margin-top: 18px }
+  footer { padding: 10px 0 }
+}
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important }
+}

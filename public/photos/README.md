@@ -1,6 +1,6 @@
 # Your photos
 
-Save your pictures here as JPEGs with the exact names below. You can start with just the first two. Once the site is built, you can replace any sample by saving a new picture under the same name and refreshing the page.
+Save your pictures here as JPEGs with the exact names below. You can start with just the first two. You can replace any sample by saving a new picture under the same name and refreshing the page.
 
 | Filename | Where it appears | Suggested picture |
 | --- | --- | --- |

@@ -1,6 +1,6 @@
 # A Little Universe of Us
 
-**Status** — Proposed for approval. The repository starts empty. This is a mobile-first, frontend-only gift for one recipient, designed for a five-to-ten-minute first visit.
+**Status** — Approved for implementation. This is a mobile-first, frontend-only gift for one recipient, designed for a five-to-ten-minute first visit.
 
 ## Story
 
