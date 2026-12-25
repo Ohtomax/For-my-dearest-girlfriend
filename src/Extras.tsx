@@ -23,7 +23,7 @@ export function Quiz({ next }: Props) {
     {item.answers.map(text => <button key={text} className="secondary" aria-pressed={text === answer}
       onClick={() => setAnswer(text)}>{text}</button>)}
     {answer && <>
-      <p className="hand" role="status">{item.reply}</p>
+      <p className="hand" role="status">{answer === item.answers[0] ? "Tama, Babi! " : "Ito ang naaalala ko, Babi. "}{item.reply}</p>
       <button className="primary" onClick={proceed}>Continue</button>
     </>}
   </>

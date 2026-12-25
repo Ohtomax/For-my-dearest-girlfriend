@@ -6,12 +6,12 @@ Save your pictures here as JPEGs with the exact names below. You can start with 
 | --- | --- | --- |
 | `01-kiss.jpg` | Inside the gift box | You kissing her |
 | `02-puzzle.jpg` | The puzzle and its preview | A square photo of you both, with details in every corner |
-| `03-memory.jpg` | First Polaroid | An early date |
-| `04-memory.jpg` | Second Polaroid | A funny candid |
+| `03-memory.jpg` | First Polaroid | An early photo together |
+| `04-memory.jpg` | Second Polaroid | Your first date |
 | `05-memory.jpg` | Third Polaroid | Her smile |
-| `06-memory.jpg` | Fourth Polaroid | A place you went together |
-| `07-memory.jpg` | Fifth Polaroid | An ordinary day you loved |
-| `08-memory.jpg` | Sixth Polaroid | A recent moment together |
+| `06-memory.jpg` | Fourth Polaroid | A cozy moment together |
+| `07-memory.jpg` | Fifth Polaroid | Your anniversary |
+| `08-memory.jpg` | Sixth Polaroid | Christmas or a recent moment together |
 | `09-finale.jpg` | After the letter | Your favorite photo as a couple |
 
 The memory prompts are suggestions. The numbers set the display order. Portrait or square photos work well. For the puzzle, crop to a square first so both faces stay in frame.

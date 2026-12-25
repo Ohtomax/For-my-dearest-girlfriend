@@ -22,18 +22,18 @@ export const story = {
 export const photos = { kiss: '01-kiss.jpg', puzzle: '02-puzzle.jpg', finale: '09-finale.jpg' }
 
 export const memories = [
-  { photo: '03-memory.jpg', caption: 'Our first date', note: 'I was trying so hard to act normal. I had butterflies the whole time.' },
-  { photo: '04-memory.jpg', caption: 'That laugh', note: 'I can hear this picture. I hope we’re still laughing like this when we’re eighty.' },
-  { photo: '05-memory.jpg', caption: 'My favorite smile', note: 'You know that second right before you smile, when your eyes give it away? That’s my favorite.' },
-  { photo: '06-memory.jpg', caption: 'Out with you', note: 'Let’s go back here sometime. Same spot, same us, one more picture.' },
-  { photo: '07-memory.jpg', caption: 'Just an ordinary day', note: 'If I could keep a day in my pocket for when I miss you, I’d pick this one.' },
-  { photo: '08-memory.jpg', caption: 'Us, lately', note: 'I love who we’re becoming together. There’s so much more to look forward to.' },
+  { photo: '03-memory.jpg', caption: 'July 9', note: 'Sa Tinder tayo nagkakilala, pero July 9, 2026 ’yung araw na nakita kita in person. Hi ulit, Babi. ♡' },
+  { photo: '04-memory.jpg', caption: 'Our first date', note: 'Sa bahay niyo ’yung first date natin. Ang simple lang, pero hanggang ngayon napapangiti ako pag naiisip ko.' },
+  { photo: '05-memory.jpg', caption: 'Favorite kong ngiti', note: 'Alam mo ’yung smile mo bago ka tumawa? Ayun. Ang cute mo talaga.' },
+  { photo: '06-memory.jpg', caption: 'Our first sleepover', note: 'Kung may isang memory tayong gusto kong balikan, ’yun ’yung first sleepover natin sa bahay niyo.' },
+  { photo: '07-memory.jpg', caption: 'October 21', note: 'Ang sarap pa rin sabihin. Tayo na, Babi.' },
+  { photo: '08-memory.jpg', caption: 'My Christmas wish', note: 'Isang kiss, isang mahabang hug, tapos isa pang hug kasi bitin ’yung una.' },
 ]
 
 export const quiz = [
-  { question: 'Who’s more clingy?', answers: ['Me', 'You', 'Both of us'], reply: 'All I know is I could use a hug right now.' },
-  { question: 'What’s our perfect date?', answers: ['A sunset walk', 'A movie at home', 'A little food trip'], reply: 'Deal. I’ll bring the snacks, you bring that smile.' },
-  { question: 'Who loves you the most?', answers: ['The one who made this', 'That cute guy who texts me'], reply: 'Guilty on both counts. Mahal kita!' },
+  { question: 'Saan tayo unang nagkakilala?', answers: ['Tinder', 'Instagram', 'Through friends'], reply: 'Sa Tinder! Tapos ngayon pareho na tayong Babi.' },
+  { question: 'Sino unang nagsabi ng “I love you”?', answers: ['Wesly', 'Gre', 'Sabay tayo'], reply: 'Ako, si Wesly. Ako rin unang umamin. I love you ulit, Babi. ♡' },
+  { question: 'Sino ang mas clingy sa ating dalawa?', answers: ['Gre', 'Wesly', 'Tie tayo'], reply: 'Ikaw, Babi. Pero sino ba ’tong humihingi ng isa pang hug?' },
 ]
 
 export const reasons = [

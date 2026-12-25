@@ -9,3 +9,10 @@ test('Gre’s Christmas gift unlocks on the anniversary and counts from local mi
   for (const date of ['2024-02-14','2026-07-09']) assert.equal(checkDate(date,story.start,0),'miss')
   assert.deepEqual(elapsed(story.start,new Date(2026,11,25)),[0,2,4,0,0,0])
 })
+
+import { memories, quiz } from '../src/content.ts'
+test('six captions and three quiz reveals tell the right story', () => {
+  assert.match(memories[0].note,/July 9/)
+  assert.equal(memories[4].caption,'October 21')
+  assert.deepEqual(quiz.map(item => item.answers[0]),['Tinder','Wesly','Gre'])
+})
