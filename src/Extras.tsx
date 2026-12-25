@@ -29,14 +29,19 @@ export function Quiz({ next }: Props) {
   </>
 }
 
-export function Garden({ next }: Props) {
+export function Garden({ next, grow=false }: Props & {grow?:boolean}) {
+  const [water, pour]=useState(0)
+  const stages=["Seed","Sprout","Bud"]
+  const full=water===reasons.length*3
   const [active, setActive] = useState<number>()
   const [bloomed, setBloomed] = useState<number[]>([])
   return <>
     <h1>Little things <em>I love</em></h1>
-    <p className="intro">Pick a flower to see what I love about you.</p>
+    {grow?<p className="intro">{full?"Your garden is in bloom!":"Iris "+(Math.floor(water/3)+1)+" · "+stages[water%3]}</p>:<p className="intro">Pick a flower to see what I love about you.</p>}
     <div className="garden">{reasons.map((reason, i) =>
       <button key={reason} aria-label={'Flower ' + (i + 1)} aria-pressed={active === i}
+        disabled={grow && !bloomed.includes(i)}
+        style={grow?{transformOrigin:"bottom",transform:"scaleY("+Math.max(.12,Math.min(1,(water-i*3+.3)/3))+")"}:undefined}
         className={bloomed.includes(i) ? 'bloomed' : ''}
         onClick={() => {
           setActive(i)
@@ -52,8 +57,16 @@ export function Garden({ next }: Props) {
           </g>
         </svg>
       </button>)}</div>
+    {grow && !full && <button className="chip" onClick={()=>{
+      pour(water+1)
+      if(water%3===2){
+        const i=Math.floor(water/3)
+        setBloomed([...bloomed,i])
+        setActive(i)
+      }
+    }}>Water</button>}
     {active !== undefined && <p className="hand" role="status">{reasons[active]}</p>}
-    <button className="primary" onClick={next}>Continue</button>
+    {!grow && <button className="primary" onClick={next}>Continue</button>}
   </>
 }
 
