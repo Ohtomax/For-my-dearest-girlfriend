@@ -1,3 +1,4 @@
+import { useRewards } from './Rewards'
 import { useState, useEffect } from 'react'
 import { memories } from './content'
 import { Dialog } from './Dialog'
@@ -9,6 +10,7 @@ export function Envelope({ open }: { open: () => void }) {
 }
 
 export function Memories({ go, visited }: { go: (chapter: number) => void; visited: boolean }) {
+  const {earn}=useRewards()
   const [count, setCount] = useState(() =>
     visited || window.matchMedia('(prefers-reduced-motion: reduce)').matches ? memories.length : 1)
   const [active, setActive] = useState<typeof memories[number]>()
@@ -23,7 +25,7 @@ export function Memories({ go, visited }: { go: (chapter: number) => void; visit
     <h1>Our <em>memories</em></h1>
     <p className="intro">Tap a photo for a little note.</p>
     <div className="gallery">
-      {memories.slice(0, count).map(memory => <button key={memory.photo} onClick={() => setActive(memory)}>
+      {memories.slice(0, count).map((memory,i) => <button key={memory.photo} onClick={() => {earn('memory'+i); setActive(memory)}}>
         <Photo file={memory.photo} alt=""/>{memory.caption}
       </button>)}
     </div>

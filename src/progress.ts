@@ -1,3 +1,4 @@
+import { restore } from './wallet.ts'
 import { validBoard, shuffle, solved } from './puzzle.ts'
 export const chapters = [
   'The secret date', 'A gift for you', 'You complete me', 'Our memories', 'Just us',
@@ -9,6 +10,7 @@ export type Progress = {
   unlocked: number[]
   board?: number[]
   finished?: boolean
+  badges?: string[]
 }
 const key = 'little-universe:progress'
 export const initial: Progress = { version: 1, chapter: 1, unlocked: [1] }
@@ -40,7 +42,9 @@ export function load(read = () => localStorage.getItem(key)): Progress {
     })) return initial
     if (p.unlocked.includes(4) && !solved(p.board)) return initial
     if (p.finished && !p.unlocked.includes(10)) return initial
-    return p
+    const {version,chapter,unlocked,board,finished}=p
+    const badges=restore(p.badges)
+    return {version,chapter,unlocked,...(board && {board}),...(finished!==undefined && {finished}),...(badges && {badges})}
   } catch { return initial }
 }
 

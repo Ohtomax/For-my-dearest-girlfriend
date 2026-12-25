@@ -3,7 +3,9 @@ import { Quiz, Garden, Counter, Notes } from './Extras'
 import { Memories } from './Memories'
 import { Letter, Finale } from './Letter'
 import { Puzzle } from './Puzzle.tsx'
-import { useEffect, useRef, useState } from 'react'
+import { Rewards } from './Rewards'
+import { claim } from './wallet'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { chapters, advance, load, save } from './progress'
 import { Opening, Gift } from './Opening'
 import { Dialog } from './Dialog'
@@ -13,6 +15,11 @@ import { Decorations } from './Decorations'
 export default function App() {
   const [state, setState] = useState(() => load())
   const [room, showRoom] = useState(state.chapter === 2)
+  const earn=useCallback((id:string)=>setState(current=>{
+    const badges=current.badges ?? []
+    const updated=claim(badges,id)
+    return badges===updated?current:{...current,badges:updated}
+  }),[])
   const [menu, setMenu] = useState(false)
   const main = useRef<HTMLElement>(null)
   const { chapter } = state
@@ -31,7 +38,7 @@ export default function App() {
     window.scrollTo(0, 0)
   }, [chapter, room])
 
-  return <>
+  return <Rewards.Provider value={{badges:state.badges??[],earn}}>
     <Decorations />
     <header>
       <div className="brand"><img src={mail} alt=""/>A Little Universe of Us</div>
@@ -69,5 +76,5 @@ export default function App() {
         </button>
       })}</nav>
     </Dialog>}
-  </>
+  </Rewards.Provider>
 }

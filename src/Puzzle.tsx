@@ -1,3 +1,4 @@
+import { useBadge } from './Rewards'
 import { useRef, useState, type PointerEvent } from 'react'
 import { photos, story, memories } from './content'
 import { Dialog } from './Dialog'
@@ -20,6 +21,7 @@ export function Puzzle({ board, update, next, file=photos.puzzle }: Props) {
   const moved = useRef(false)
   const [hover, setHover] = useState(-1)
   const done = solved(board)
+  useBadge(file===photos.puzzle?'puzzle':'bonus'+Math.sqrt(board.length),done)
   const source = photoUrl(file)
   const size = Math.sqrt(board.length)
 

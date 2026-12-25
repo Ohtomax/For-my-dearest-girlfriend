@@ -1,3 +1,4 @@
+import { useBadge } from './Rewards'
 import { useState } from 'react'
 import { memories } from './content'
 import { Photo } from './Photo'
@@ -16,6 +17,7 @@ export function Pairs(){
   const [open, flip] = useState<number[]>([])
   const [matched, match] = useState<number[]>([])
   const done=matched.length===memories.length
+  useBadge('pairs',done)
   function pick(i:number){
     if(open.includes(i)||matched.includes(deck[i]))return
     if(open.length===1 && deck[open[0]]===deck[i]){

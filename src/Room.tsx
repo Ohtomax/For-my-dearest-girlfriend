@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Balance } from './Rewards'
 import { Arcade } from './Arcade'
 import { Sky } from './Sky'
 import { Diary } from './Diary'
@@ -24,7 +25,7 @@ export function Room({ state, go }: Props) {
   ]
   const actions: string[] = ['Arcade','My mood']
   return <div className="room">
-    <h1>Babi’s room</h1>
+    <div className="room-title"><h1>Babi’s room</h1><Balance/></div>
     <p>Tap a little heart to explore, Gre.</p>
     <div className="bedroom">
       <Bears/>

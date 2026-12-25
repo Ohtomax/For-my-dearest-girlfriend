@@ -1,4 +1,5 @@
 import { BonusPuzzle } from './Puzzle.tsx'
+import { useBadge } from './Rewards'
 import { Garden } from './Extras'
 import { Pairs } from './Pairs'
 import bears from './bears.svg'
@@ -47,6 +48,7 @@ function Catcher() {
   const [line, say] = useState('Catch 21 hearts. Tap a lane or slide the basket.')
   const {mode,controls,playing} = useRound()
   const basket = useRef(1)
+  useBadge('catch',score>=21)
   const gold = score%6===4
 
   useEffect(()=>{
@@ -94,6 +96,7 @@ function Kisses() {
   const [score, count] = useState(0)
   const [position, move] = useState(4)
   const done = score===21
+  useBadge('kisses',done)
   useEffect(()=>{
     if(mode!=='play'||done) return
     const timer=window.setInterval(()=>move(p=>(p+1+Math.floor(Math.random()*8))%9),1250)

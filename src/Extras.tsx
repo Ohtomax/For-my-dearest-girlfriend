@@ -1,3 +1,4 @@
+import { useBadge, useRewards } from './Rewards'
 import { useEffect, useState } from 'react'
 import { notes, quiz, reasons, story } from './content'
 import { elapsed } from './dates'
@@ -30,9 +31,11 @@ export function Quiz({ next }: Props) {
 }
 
 export function Garden({ next, grow=false }: Props & {grow?:boolean}) {
+  const {earn}=useRewards()
   const [water, pour]=useState(0)
   const stages=["Seed","Sprout","Bud"]
   const full=water===reasons.length*3
+  useBadge('grown',full)
   const [active, setActive] = useState<number>()
   const [bloomed, setBloomed] = useState<number[]>([])
   return <>
@@ -44,6 +47,7 @@ export function Garden({ next, grow=false }: Props & {grow?:boolean}) {
         style={grow?{transformOrigin:"bottom",transform:"scaleY("+Math.max(.12,Math.min(1,(water-i*3+.3)/3))+")"}:undefined}
         className={bloomed.includes(i) ? 'bloomed' : ''}
         onClick={() => {
+          earn('iris'+i)
           setActive(i)
           if (!bloomed.includes(i)) setBloomed([...bloomed, i])
         }}>
@@ -61,6 +65,7 @@ export function Garden({ next, grow=false }: Props & {grow?:boolean}) {
       pour(water+1)
       if(water%3===2){
         const i=Math.floor(water/3)
+        earn('iris'+i)
         setBloomed([...bloomed,i])
         setActive(i)
       }

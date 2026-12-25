@@ -1,3 +1,4 @@
+import { useBadge } from './Rewards'
 import { useState, type FormEvent } from 'react'
 import { checkDate } from './dates'
 import { story, photos } from './content'
@@ -58,6 +59,7 @@ export function Opening({ next }: { next: () => void }) {
 
 export function Gift({ next }: { next: () => void }) {
   const [opened, setOpened] = useState(false)
+  useBadge('gift',opened)
   return opened ? <div className="reveal">
     <div className="polaroid"><Photo file={photos.kiss} alt="A kiss for you" /></div>
     <p className="hand">{story.kiss}</p>
