@@ -6,3 +6,5 @@
 .basket { bottom:6px }
 .falling { color:#d52a51; transition:top .1s linear; text-shadow:0 2px white }
 .falling.gold { color:#ec9b1c }
+.runner { position:absolute; width:33%; height:35%; background: left center / 200% 100% no-repeat }
+.runner span { position:absolute; right:10%; bottom:8%; font-size:25px; animation:arrive .25s }

@@ -1,7 +1,8 @@
+import bears from './bears.svg'
 import { useEffect, useRef, useState } from 'react'
 import './arcade.css'
 
-const games = ['Catch My Love']
+const games = ['Catch My Love','Kiss the Babi']
 
 export function Arcade() {
   const [game, play] = useState('')
@@ -9,7 +10,7 @@ export function Arcade() {
     <button key={title} className="secondary" onClick={()=>play(title)}>{title}</button>)}</div>
   return <>
     <div className="game-head"><button className="chip" onClick={()=>play('')}>← Games</button><b>{game}</b></div>
-    <Catcher/>
+    {game===games[0]?<Catcher/>:<Kisses/>}
   </>
 }
 
@@ -78,5 +79,33 @@ function Catcher() {
       </button>)}
     </div>
     <p aria-live="polite">{line}</p>{controls}
+  </>
+}
+
+function Kisses() {
+  const {mode,controls,playing} = useRound()
+  const [score, count] = useState(0)
+  const [position, move] = useState(4)
+  const done = score===21
+  useEffect(()=>{
+    if(mode!=='play'||done) return
+    const timer=window.setInterval(()=>move(p=>(p+1+Math.floor(Math.random()*8))%9),1250)
+    return ()=>clearInterval(timer)
+  },[mode,done])
+  return done ? <>
+    <p className="hand">21 kisses! Isa pa?</p>
+    <p>Okay na, Babi! Puro kiss na mukha ko HAHAHA.</p>
+    <button className="secondary" onClick={()=>count(0)}>Play again</button>
+  </> : <>
+    <p className="score">{score} / 21</p>
+    <div className="field">
+      <button className="runner" aria-label="Kiss Wesly" disabled={!playing}
+        style={{left:position%3*33+'%',top:Math.floor(position/3)*32+'%',backgroundImage:'url('+bears+')'}}
+        onClick={()=>{ count(score+1); move(p=>(p+4)%9) }}>
+        {score>0 && <span key={score}>💋</span>}
+      </button>
+    </div>
+    <p>Tap Wesly Bear to give him 21 kisses.</p>
+    {controls}
   </>
 }
