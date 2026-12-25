@@ -1,0 +1,8 @@
+.game-head { display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:12px }
+.score { font:600 26px var(--hand); color:var(--rose) }
+.field { background:linear-gradient(#ffe1e5,#f6b6c480); border-radius:16px; position:relative; margin:10px auto; display:flex; height:clamp(150px,35svh,310px); touch-action:none; overflow:hidden }
+.lane { flex:1; position:relative; border-right:1px dashed #b0486133 }
+.lane span { position:absolute; left:50%; transform:translateX(-50%); font-size:36px; line-height:1.1; user-select:none }
+.basket { bottom:6px }
+.falling { color:#d52a51; transition:top .1s linear; text-shadow:0 2px white }
+.falling.gold { color:#ec9b1c }

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Arcade } from './Arcade'
 import { Sky } from './Sky'
 import { Diary } from './Diary'
 import { Dialog } from './Dialog'
@@ -15,12 +16,13 @@ export function Room({ state, go }: Props) {
   }
   const spots: [string, number, number, () => void][] = [
     ['Window',22,27,()=>open('Night sky')],
+    ['Game console',48,85,()=>open('Arcade')],
     ['Diary',16,81,()=>open('Diary')],
     ['Gift',82,78,()=>visit(2)],
     ['Photos',58,29,()=>visit(4)],
     ['Bed',13,63,()=>open('Goodnight')],
   ]
-  const actions: string[] = ['My mood']
+  const actions: string[] = ['Arcade','My mood']
   return <div className="room">
     <h1>Babi’s room</h1>
     <p>Tap a little heart to explore, Gre.</p>
@@ -42,6 +44,7 @@ export function Room({ state, go }: Props) {
       {panel==='My mood' && <Mood/>}
       {panel==='Diary' && <Diary/>}
       {panel==='Night sky' && <Sky/>}
+      {panel==='Arcade' && <Arcade/>}
     </Dialog>}
   </div>
 }
