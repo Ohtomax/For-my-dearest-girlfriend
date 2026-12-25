@@ -1,5 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 
+// A pause during buffering rejects play() even when the recording is valid.
+function play(clip:HTMLAudioElement,onFailure:()=>void){
+  clip.play().catch((error:unknown)=>{
+    if(error instanceof DOMException && error.name==='AbortError')return
+    onFailure()
+  })
+}
+
 const tracks=import.meta.glob<string>('./recordings/{01-welcome,02-kiss,03-puzzle,04-miss-me,05-goodnight,06-i-love-you,music}.{m4a,mp3}',{query:'?url',import:'default',eager:true})
 
 type Track='01-welcome'|'02-kiss'|'03-puzzle'|'04-miss-me'|'05-goodnight'|'06-i-love-you'|'music'
@@ -23,7 +31,7 @@ export function Voice({name}:{name:Track}){
       onPause={()=>set(false)} onError={()=>fail(true)} />
     <button className="chip" onClick={()=>{
       const clip=audio.current!
-      if(clip.paused)clip.play().catch(()=>fail(true))
+      if(clip.paused)play(clip,()=>fail(true))
       else clip.pause()
     }}>{playing?'Pause message':'Listen to Wesly'}</button>
   </div>
@@ -85,7 +93,7 @@ export function useSound(){
     }}>{taps?'Sounds on':'Sounds off'}</button>}
     {music && !failed && <button onClick={()=>{
       if(playing)track.current?.pause()
-      else track.current?.play().catch(()=>fail(true))
+      else if(track.current)play(track.current,()=>fail(true))
     }}>{playing?'Pause music':'Play music'}</button>}
     {failed && <p>Music unavailable.</p>}
   </div>

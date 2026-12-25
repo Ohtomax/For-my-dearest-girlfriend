@@ -49,6 +49,8 @@ Every required action must work with one finger in portrait orientation. Keep co
 
 ### Verification
 
+See the [phone test report](MOBILE.md) for the expanded app and remaining device checks.
+
 All ten existing chapters passed Playwright’s iPhone 16 Plus profile in WebKit at 430 × 739 CSS pixels and a full-height check at 430 × 932. The puzzle and preview button fit in portrait. Rotating to 814 × 380 and back preserved tile order. Landscape may require vertical scrolling. Chromium passed at the same sizes, including simulated touch dragging. These checks do not replace testing on a physical iPhone.
 
 The existing ten chapters passed touch emulation in Chromium and WebKit at 320 × 568, 360 × 800 and 390 × 844. Checks covered tap-to-swap, rotation, reload, opening notes, reaching the letter and replay. Chromium also passed touch dragging, cancellation and off-board drops. These results cover the existing story only.

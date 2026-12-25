@@ -83,8 +83,8 @@ Keep “Would you choose me all over again?” and both replies. Under the final
 
 ## Implementation and verification
 
-- [ ] Update the story, captions, quiz, reasons and notes in `src/content.ts`. Keep all nine existing JPEG paths and files.
-- [ ] Connect the new opening, gift and puzzle text in `src/Opening.tsx` and `src/Puzzle.tsx`. Draw the five iris blooms in `src/Extras.tsx` using the current SVG and CSS approach. Preserve keyboard and touch behavior.
-- [ ] Update the sample instructions in `README.md` and the suggested photo themes in `public/photos/README.md`. Keep the actual anniversary out of the public photo guide.
+- [x] Update the story, captions, quiz, reasons and notes in `src/content.ts`. Keep all nine existing JPEG paths and files.
+- [x] Connect the new opening, gift and puzzle text in `src/Opening.tsx` and `src/Puzzle.tsx`. Draw the five iris blooms in `src/Extras.tsx` using the current SVG and CSS approach. Preserve keyboard and touch behavior.
+- [x] Update the sample instructions in `README.md` and the suggested photo themes in `public/photos/README.md`. Keep the actual anniversary out of the public photo guide.
 - [x] Verify October 21 unlocks the gift while July 9 and the old demo date stay locked. Check the counter at local midnight on December 25, 2026 for two months and four days.
-- [ ] Run tests, lint, type checking and build. Check mobile layout, both paths to the letter, the five blooms, signed letter, finale and replay. No publishing or changes to personal files.
+- [x] Run tests, lint, type checking and build. Check mobile layout, both paths to the letter, the five blooms, signed letter, finale and replay. No publishing or changes to personal files.

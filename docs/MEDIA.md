@@ -31,3 +31,11 @@ Save recordings in `src/recordings/`. Use **one** M4A or MP3 per slot. iPhone Vo
 | music.mp3 | Optional background track you have permission to use |
 
 Media files are ignored by Git. The build can still contain them. Anyone with the site files can see them and read the letter. Keep unrelated files out of public. No uploading is required.
+
+## Before handing it over
+
+- [ ] Open each of the nine pictures and check the square crop on the puzzle and arcade tiles.
+- [ ] Check the six captions and Wesly’s letter in `src/content.ts`. Review the editable jar messages in `src/messages.ts` and the optional coupons in `src/Shop.tsx`.
+- [ ] Leave the audio folder empty for a silent story, or place the recordings directly under the exact basenames above. Use lowercase extensions. The app accepts M4A and MP3, including `music.m4a`. Only include one format per slot. Keep other recordings outside the project.
+- [ ] Restart the preview after changing files. Use Chapters for music and sound switches. Try the message buttons in the story.
+- [ ] Use a fresh browser profile when testing if you want to preserve your progress. Otherwise finish the story and choose Replay before handing over the same device.
