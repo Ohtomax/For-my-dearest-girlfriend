@@ -22,7 +22,7 @@ export function Collection(){
     <p>{missing.length?'Look for a tiny ♡ in '+missing[0]+'.':'You found them all, Babi!'}</p>
     <h2>Badges · {earned.length}/{achievements.length}</h2>
     <div>{achievements.map(([id,title])=><span key={id} className={badges.includes(id)?'earned':''}>{title}</span>)}</div>
-    <p>Try the room title seven times, tap both bears, then hold one for three seconds.</p>
+    <p>Try the room title seven times, tap both bears, then hold one for three seconds or choose Extra long hug in Explore room.</p>
     <h2>Shop gifts · {owned.length}/{gifts.length}</h2>
     {owned.map(([title,message])=><details key={title}><summary>{title}</summary>{message}</details>)}
     <SavedNotes/>

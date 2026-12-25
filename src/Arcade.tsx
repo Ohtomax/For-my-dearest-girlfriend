@@ -81,7 +81,7 @@ function Catcher() {
       const box=e.currentTarget.getBoundingClientRect()
       position(Math.max(0,Math.min(2,Math.floor((e.clientX-box.left)*3/box.width))))
     }}>
-      {[0,1,2].map(i=><button aria-label={'Lane '+(i+1)} key={i} className="lane" disabled={!playing}
+      {[0,1,2].map(i=><button aria-label={'Lane '+(i+1)+(i===target?' with heart':'')} key={i} className="lane" disabled={!playing}
         onPointerDown={()=>position(i)} onClick={()=>{if(mode==='easy')catchHeart(i);else position(i)}}>
         {target===i && <span style={{top:mode==='easy'?'30%':step*3.3+'%'}} className={'falling'+(gold?' gold':'')}>♥</span>}
         {lane===i && <span className="basket">🧺</span>}

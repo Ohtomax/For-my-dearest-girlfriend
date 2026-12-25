@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
-const tracks=import.meta.glob<string>('./recordings/*.{m4a,mp3}',{query:'?url',import:'default',eager:true})
+const tracks=import.meta.glob<string>('./recordings/{01-welcome,02-kiss,03-puzzle,04-miss-me,05-goodnight,06-i-love-you,music}.{m4a,mp3}',{query:'?url',import:'default',eager:true})
 
 type Track='01-welcome'|'02-kiss'|'03-puzzle'|'04-miss-me'|'05-goodnight'|'06-i-love-you'|'music'
 function file(name:Track){

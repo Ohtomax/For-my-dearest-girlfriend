@@ -5,6 +5,8 @@ import { Scratch } from './Scratch'
 import { Collection } from './Collection'
 import { Jar } from './Jar'
 import { Booth } from './Booth'
+import { Garden } from './Extras'
+import mail from './mail.svg'
 import { Shop } from './Shop'
 import { Balance, useRewards } from './Rewards'
 import { Arcade } from './Arcade'
@@ -26,7 +28,9 @@ export function Room({ state, go }: Props) {
   }
   const spots: [string, number, number, () => void][] = [
     ['Window',22,27,()=>open('Night sky')],
-    ['Game console',48,85,()=>open('Arcade')],
+    ['Iris pot',65,63,()=>open('Iris pot')],
+    ['Envelope',40,69,()=>visit(9)],
+    ['Game console',49,88,()=>open('Arcade')],
     ['Christmas tree',79,45,()=>open('Christmas tree')],
     ['Diary',16,81,()=>open('Diary')],
     ['Gift',82,78,()=>visit(2)],
@@ -41,7 +45,15 @@ export function Room({ state, go }: Props) {
     }}>Babi’s room</button></h1><Balance/></div>
     <p>Tap a little heart to explore, Gre.</p>
     <div className="bedroom">
-      <Bears/><Secret number={1}/><Secret number={2}/><Secret number={3}/>
+      <Bears/>
+      <img className="pillow-note" src={mail} alt=""/>
+      <svg className="flowerpot" aria-hidden="true" viewBox="0 0 58 92">
+        <path d="M29 70Q6 58 4 34Q19 38 26 58L28 21L32 54Q38 30 55 28Q50 61 29 70" fill="#72ac79" stroke="#487256"/>
+        <path d="M28 23C-5 8 9-4 21 12C18-3 39-1 35 14C52-8 62 18 32 23C53 20 50 43 33 30C35 52 19 49 24 29C3 39 6 17 28 23Z" fill="#ff92d1" stroke="#a63575"/>
+        <path d="M20 25L29 22L36 27M29 22V30" stroke="#ffe491" strokeWidth="4"/>
+        <path d="M8 60H50L43 89H15Z" fill="#ee9672"/><rect x="5" y="54" width="48" height="11" rx="4" fill="#ffc291"/>
+      </svg>
+      <Secret number={1}/><Secret number={2}/><Secret number={3}/>
       {spots.map(([label,x,y,click])=><button key={label} aria-label={label} className="spot"
         style={{left:x+'%',top:y+'%'}} onClick={click}><span>♥</span></button>)}
     </div>
@@ -51,8 +63,9 @@ export function Room({ state, go }: Props) {
       {actions.map(name=><button key={name} onClick={()=>open(name)}>{name}</button>)}
       <button onClick={()=>open('Explore')}>Explore room</button>
     </div>
-    {panel && <Dialog close={()=>open('')} title={panel}>
+    {panel && <Dialog key={panel} close={()=>open('')} title={panel}>
       {panel==='Explore' && <nav>{spots.map(([label,,,click])=><button key={label} onClick={click}>{label}</button>)}
+        <button onClick={()=>{ earn("hold");open("Extra long hug") }}>Extra long hug</button>
         {[4,6,8,9].map(n=><button key={n} onClick={()=>visit(n)}>{chapters[n-1]}{!state.unlocked.includes(n)&&<small>Locked</small>}</button>)}</nav>}
       {panel==='Goodnight' && <p className="hand">Pikit na, Babi. Isang goodnight kiss muna. ♡</p>}
       {panel==='A little later' && <p>Keep going through the story to unlock this surprise.</p>}
@@ -62,6 +75,8 @@ export function Room({ state, go }: Props) {
       {panel==='Arcade' && <Arcade/>}
       {panel==='Shop' && <Shop/>}
       {panel==="Babi × 7" && <p className="hand">Pitong pindot, pitong kisses para sa ’yo, Gre!</p>}
+      {panel==="Extra long hug" && <p className="hand" role="status">Extra long hug! ♡</p>}
+      {panel==="Iris pot" && <Garden grow next={()=>open("")}/>}
       <RoomSecret panel={panel}/>
       {panel==='Christmas tree' && <Scratch/>}
       {panel==='Collection' && <Collection/>}

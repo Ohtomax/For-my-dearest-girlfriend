@@ -69,3 +69,5 @@ summary { padding:12px; min-height:44px; font-weight:600; cursor:pointer }
 .booth input { border-radius:8px; padding:10px; border:1px solid #d38089; font:16px system-ui; width:100%; color:inherit; margin:12px auto; min-height:44px }
 .booth canvas { display:block; margin:0 auto 12px; max-width:100%; max-height:40svh; box-shadow:0 3px 10px #5d2c3433 }
 .voice { margin-top:12px }
+.bedroom .pillow-note { position:absolute; width:15%; left:32%; top:61.5%; transform:rotate(9deg); pointer-events:none }
+.bedroom .flowerpot { position:absolute; width:13%; left:58.5%; top:46%; pointer-events:none; stroke:#873f54 }
