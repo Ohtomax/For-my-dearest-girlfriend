@@ -1,9 +1,14 @@
 // Personalize these before sharing. The date is YYYY-MM-DD in the viewer's local time.
 export const story = {
-  name: 'my love',
+  name: 'Babi',
+  greeting: 'Merry Christmas, Babi! ♡',
+  question: 'Kailan naging tayo?',
+  gift: 'For Gre, from your Babi',
+  miss: 'Babi, baka ibang special day natin ’yan. Try ulit? ♡',
+  solved: 'Ang cute nating dalawa, ’no? ♡',
   start: '2026-10-21',
   hint: 'October 2026, Babi. Three weeks into the month. ♡',
-  kiss: 'If I could kiss you through the screen, I would.',
+  kiss: 'Isa muna dito. Pag magkasama na tayo, may kasamang mahigpit na yakap.',
   letter: [
     'I tried to pick one favorite picture of us for this little surprise. Then I kept scrolling. Every photo reminded me of something the camera missed.',
     'The way you look at me right before we both start laughing. How a quick goodbye somehow turns into another ten minutes. That little squeeze of my hand when we’re out walking.',

@@ -1,5 +1,5 @@
 import { useRef, useState, type PointerEvent } from 'react'
-import { photos } from './content'
+import { photos, story } from './content'
 import { Dialog } from './Dialog'
 import { photoUrl } from './Photo'
 import { solved, swap } from './puzzle'
@@ -64,7 +64,7 @@ export function Puzzle({ board, update, next }: Props) {
 
   return <>
     <h1>You complete <em>me</em></h1>
-    <p className="intro" aria-live="polite">{done ? 'See? We belong together. ♡' : 'Drag a piece onto another, or tap two to swap.'}</p>
+    <p className="intro" aria-live="polite">{done ? story.solved : 'Drag a piece onto another, or tap two to swap.'}</p>
     <div className={'board' + (done ? ' solved' : '')}>
       {board.map((tile, slot) => <button key={slot} data-slot={slot}
         aria-label={'Piece ' + (tile + 1) + ' in position ' + (slot + 1)}

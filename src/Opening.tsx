@@ -21,13 +21,14 @@ export function Opening({ next }: { next: () => void }) {
     if (result === 'match') return next()
     if (result === 'invalid') return setMessage('That date isn’t on the calendar, love.')
     setMisses(misses + 1)
-    setMessage(misses === 0 ? 'Hala, nakalimutan mo na? Try again ♡' : 'Isa pa, love. You’ve got this!')
+    setMessage(misses === 0 ? story.miss : 'Isa pa, Babi. You’ve got this!')
     if (result === 'hint') setHint(true)
   }
 
   return <form onSubmit={submit} className="opening">
     <img className="bears" src={bears} alt="Two little bears cuddling" />
-    <h1>When did our<br/><em>love story</em> begin?</h1>
+    <p className="hand">{story.greeting}</p>
+    <h1>{story.question}</h1>
     <div className="selectors" onChange={() => setMessage('')}>
       <label><select name="month" aria-label="Month" defaultValue="" required>
         <option disabled value="">Month</option>
@@ -62,7 +63,7 @@ export function Gift({ next }: { next: () => void }) {
     <p className="hand">{story.kiss}</p>
     <button className="primary" onClick={next}>Next <span>→</span></button>
   </div> : <>
-    <h1>A gift for <em>you</em></h1>
+    <h1>{story.gift}</h1>
     <button className="gift" onClick={() => setOpened(true)}>
       <svg viewBox="0 0 240 226" aria-hidden="true">
         <ellipse cx="120" cy="206" rx="106" ry="11" fill="#e4b99e" opacity=".35" stroke="none"/>
