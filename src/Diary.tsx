@@ -1,4 +1,6 @@
 import { useRef, useState } from 'react'
+import { useRewards } from './Rewards'
+import { Secret } from './Secrets'
 import { memories, photos } from './content'
 import { Photo } from './Photo'
 
@@ -9,6 +11,8 @@ const pages = [
 ]
 
 export function Diary() {
+  const {earn}=useRewards()
+  const [secret,reveal]=useState(false)
   const [index, turn] = useState(0)
   const x = useRef(0)
   const [title,photo,words] = pages[index]
@@ -23,6 +27,9 @@ export function Diary() {
       <Photo file={photo} alt={title}/>
       <h2>{title}</h2><p>{words}</p>
     </div>
+    <Secret number={10+index}/>
+    <button className="chip" onClick={()=>{earn("portrait");reveal(!secret)}}>{secret?"Hide photo":"Look behind the page"}</button>
+    {secret && <Photo file={photos.finale} alt="A secret picture of us"/>}
     <div className="room-links">
       <button disabled={!index} onClick={()=>turn(index-1)}>Previous</button>
       <button disabled={index===pages.length-1} onClick={()=>turn(index+1)}>Next page</button>

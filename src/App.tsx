@@ -3,6 +3,7 @@ import { Quiz, Garden, Counter, Notes } from './Extras'
 import { Memories } from './Memories'
 import { Letter, Finale } from './Letter'
 import { Puzzle } from './Puzzle.tsx'
+import { Secret } from './Secrets'
 import { Rewards } from './Rewards'
 import { claim } from './wallet'
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -62,6 +63,7 @@ export default function App() {
         {chapter === 9 && <Letter next={next}/>}
         {chapter === 10 && <Finale go={go} finished={!!state.finished}
           finish={() => setState(current => ({ ...current, finished: true }))}/>}
+        {[2,3,4,6,9,10].includes(chapter) && <Secret number={16+[2,3,4,6,9,10].indexOf(chapter)}/>}
       </section>}
     </main>
     <footer>made with love, just for you <span>♡</span></footer>

@@ -46,3 +46,10 @@
 .balance { display:inline-block; font:600 16px system-ui; color:#a72d4b; border-radius:24px; background:#ffdee3; padding:4px 10px; white-space:nowrap }
 .receipt { background:#ffe4e5; padding:12px; margin:10px auto; border-radius:16px }
 .receipt img { max-height:26svh; object-fit:contain }
+.room-name { font:inherit; letter-spacing:inherit }
+.secret { display:block; margin:0 auto; color:#ac5064; font:600 21px var(--hand); transform:rotate(-12deg) }
+.secret:nth-child(even) { transform:rotate(14deg); margin-right:0 }
+.bedroom .secret { position:absolute; margin:0; color:#953654; transform:translate(-50%,-50%) }
+.h1 { left:39%; top:14% }
+.h2 { left:92%; top:28% }
+.h3 { left:32%; top:88% }

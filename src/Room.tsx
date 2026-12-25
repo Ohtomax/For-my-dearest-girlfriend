@@ -1,6 +1,7 @@
 import { useState } from 'react'
+import { RoomSecret, Secret } from './Secrets'
 import { Shop } from './Shop'
-import { Balance } from './Rewards'
+import { Balance, useRewards } from './Rewards'
 import { Arcade } from './Arcade'
 import { Sky } from './Sky'
 import { Diary } from './Diary'
@@ -11,6 +12,8 @@ import './room.css'
 
 type Props = { state: Progress; go: (chapter: number) => void }
 export function Room({ state, go }: Props) {
+  const {earn}=useRewards()
+  const [nameTaps,tap]=useState(0)
   const [panel, open] = useState('')
   function visit(chapter: number) {
     if (state.unlocked.includes(chapter)) go(chapter)
@@ -26,10 +29,13 @@ export function Room({ state, go }: Props) {
   ]
   const actions: string[] = ['Arcade','My mood','Shop']
   return <div className="room">
-    <div className="room-title"><h1>Babi’s room</h1><Balance/></div>
+    <div className="room-title"><h1><button className="room-name" onClick={()=>{
+      tap(nameTaps+1)
+      if(nameTaps%7===6){earn("name");open("Babi × 7")}
+    }}>Babi’s room</button></h1><Balance/></div>
     <p>Tap a little heart to explore, Gre.</p>
     <div className="bedroom">
-      <Bears/>
+      <Bears/><Secret number={1}/><Secret number={2}/><Secret number={3}/>
       {spots.map(([label,x,y,click])=><button key={label} aria-label={label} className="spot"
         style={{left:x+'%',top:y+'%'}} onClick={click}><span>♥</span></button>)}
     </div>
@@ -48,6 +54,8 @@ export function Room({ state, go }: Props) {
       {panel==='Night sky' && <Sky/>}
       {panel==='Arcade' && <Arcade/>}
       {panel==='Shop' && <Shop/>}
+      {panel==="Babi × 7" && <p className="hand">Pitong pindot, pitong kisses para sa ’yo, Gre!</p>}
+      <RoomSecret panel={panel}/>
     </Dialog>}
   </div>
 }
