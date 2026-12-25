@@ -1,3 +1,4 @@
+import { Voice } from './Audio'
 import { useBadge } from './Rewards'
 import { useRef, useState, type PointerEvent } from 'react'
 import { photos, story, memories } from './content'
@@ -84,6 +85,7 @@ export function Puzzle({ board, update, next, file=photos.puzzle }: Props) {
         {!done && tile === slot && <small aria-label="Correct">✓</small>}
       </button>)}
     </div>
+    {done && file===photos.puzzle && <Voice name="03-puzzle"/>}
     {done ? <button className="primary" onClick={next}>Continue</button>
       : <button className="secondary" onClick={() => showPreview(true)}>Preview picture</button>}
     {preview && <Dialog title="Our picture" close={() => showPreview(false)}>

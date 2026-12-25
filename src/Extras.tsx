@@ -1,3 +1,4 @@
+import { Voice } from './Audio'
 import { useBadge, useRewards } from './Rewards'
 import { useEffect, useState } from 'react'
 import { notes, quiz, reasons, story } from './content'
@@ -104,6 +105,8 @@ export function Notes({ next }: Props) {
     </div>
     {note !== undefined && <Dialog title={notes[note][0]} close={() => open(undefined)}>
       <p className="hand">{notes[note][1]}</p>
+      {note===0 && <Voice name="04-miss-me"/>}
+      {note===3 && <Voice name="05-goodnight"/>}
     </Dialog>}
     <Envelope open={next}/>
   </>

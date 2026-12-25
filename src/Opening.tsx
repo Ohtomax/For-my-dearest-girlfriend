@@ -1,3 +1,4 @@
+import { Voice } from './Audio'
 import { useBadge } from './Rewards'
 import { useState, type FormEvent } from 'react'
 import { checkDate } from './dates'
@@ -63,6 +64,7 @@ export function Gift({ next }: { next: () => void }) {
   return opened ? <div className="reveal">
     <div className="polaroid"><Photo file={photos.kiss} alt="A kiss for you" /></div>
     <p className="hand">{story.kiss}</p>
+    <Voice name="02-kiss"/>
     <button className="primary" onClick={next}>Next <span>→</span></button>
   </div> : <>
     <h1>{story.gift}</h1>

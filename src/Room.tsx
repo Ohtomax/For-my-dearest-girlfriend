@@ -1,3 +1,4 @@
+import { Voice } from './Audio'
 import { useState } from 'react'
 import { RoomSecret, Secret } from './Secrets'
 import { Scratch } from './Scratch'
@@ -45,6 +46,7 @@ export function Room({ state, go }: Props) {
         style={{left:x+'%',top:y+'%'}} onClick={click}><span>♥</span></button>)}
     </div>
     <button className="primary" onClick={()=>go(state.chapter)}>{state.chapter===2?'Open your gift':'Resume story'}</button>
+    <Voice name="01-welcome"/>
     <div className="room-links">
       {actions.map(name=><button key={name} onClick={()=>open(name)}>{name}</button>)}
       <button onClick={()=>open('Explore')}>Explore room</button>

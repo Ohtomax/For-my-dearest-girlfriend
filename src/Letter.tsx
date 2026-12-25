@@ -1,3 +1,4 @@
+import { Voice } from './Audio'
 import { useState } from 'react'
 import { story, photos } from './content'
 import { FinalShow } from './FinalShow'
@@ -34,6 +35,7 @@ export function Finale({ go, finished, finish }: Props) {
     <div className="polaroid"><Photo file={photos.finale} alt="My favorite picture of us" /></div>
     <h1>I love you, <em>always.</em></h1>
     <p className="hand">{story.ending}</p>
+    <Voice name="06-i-love-you"/>
     <div className="revisit">
       <button onClick={() => go(4)}>Memories</button>
       <button onClick={() => go(5)}>Surprises</button>
