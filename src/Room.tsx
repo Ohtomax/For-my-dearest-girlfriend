@@ -3,6 +3,7 @@ import { RoomSecret, Secret } from './Secrets'
 import { Scratch } from './Scratch'
 import { Collection } from './Collection'
 import { Jar } from './Jar'
+import { Booth } from './Booth'
 import { Shop } from './Shop'
 import { Balance, useRewards } from './Rewards'
 import { Arcade } from './Arcade'
@@ -31,7 +32,7 @@ export function Room({ state, go }: Props) {
     ['Photos',58,29,()=>visit(4)],
     ['Bed',13,63,()=>open('Goodnight')],
   ]
-  const actions: string[] = ['Arcade','My mood','Shop','Collection','Love jar']
+  const actions: string[] = ['Arcade','My mood','Shop','Collection','Love jar','Photobooth']
   return <div className="room">
     <div className="room-title"><h1><button className="room-name" onClick={()=>{
       tap(nameTaps+1)
@@ -63,6 +64,7 @@ export function Room({ state, go }: Props) {
       {panel==='Christmas tree' && <Scratch/>}
       {panel==='Collection' && <Collection/>}
       {panel==='Love jar' && <Jar/>}
+      {panel==='Photobooth' && <Booth/>}
     </Dialog>}
   </div>
 }
