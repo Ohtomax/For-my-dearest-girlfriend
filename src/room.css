@@ -31,3 +31,8 @@
 @keyframes snuggle { 60% { transform:scale(1.15) } }
 .mood.sleep { transform:rotate(-9deg); filter:sepia(.3) }
 .room-links button[aria-pressed=true] { background:#a72952; color:white }
+.diary { padding:10px 10px 20px; background:white; box-shadow:0 5px 12px #522b3721; touch-action:pan-y; animation:turn .55s; transform-origin:left; user-select:none }
+.diary img { max-height:36svh; object-fit:contain; pointer-events:none }
+.diary h2 { margin:15px 0 6px; color:var(--rose) }
+@keyframes turn { from { transform:perspective(700px) rotateY(-65deg); opacity:0 } }
+.room-links button:disabled { opacity:.5 }
