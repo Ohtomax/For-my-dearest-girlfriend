@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Dialog } from './Dialog'
 import { chapters, type Progress } from './progress'
-import { Bears } from './Bears'
+import { Bears, Mood } from './Bears'
 import './room.css'
 
 type Props = { state: Progress; go: (chapter: number) => void }
@@ -16,7 +16,7 @@ export function Room({ state, go }: Props) {
     ['Photos',58,29,()=>visit(4)],
     ['Bed',13,63,()=>open('Goodnight')],
   ]
-  const actions: string[] = []
+  const actions: string[] = ['My mood']
   return <div className="room">
     <h1>Babi’s room</h1>
     <p>Tap a little heart to explore, Gre.</p>
@@ -35,6 +35,7 @@ export function Room({ state, go }: Props) {
         {[4,6,8,9].map(n=><button key={n} onClick={()=>visit(n)}>{chapters[n-1]}{!state.unlocked.includes(n)&&<small>Locked</small>}</button>)}</nav>}
       {panel==='Goodnight' && <p className="hand">Pikit na, Babi. Isang goodnight kiss muna. ♡</p>}
       {panel==='A little later' && <p>Keep going through the story to unlock this surprise.</p>}
+      {panel==='My mood' && <Mood/>}
     </Dialog>}
   </div>
 }

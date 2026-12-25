@@ -1,3 +1,4 @@
+import pair from './bears.svg'
 import { useEffect, useRef, useState } from 'react'
 
 export function Bears() {
@@ -41,4 +42,25 @@ export function Bears() {
       onPointerCancel={e=>{e.currentTarget.style.translate=''}} />)}
     {reaction && <span role="status">{messages[reaction]}</span>}
   </div>
+}
+
+const moods = [
+  ['Happy','Sayaw tayo, Babi!','dance'], ['Sad','Dito lang ako. Yakap muna.','hug'],
+  ['Mad','Peace muna? May iris ako para sa ’yo.','peace'], ['Sleepy','Pikit na tayo, Babi. Good night.','sleep'],
+  ['Sweet','Isang kiss para sa ’yo!','smooch'], ['Clingy','Sige, Babi. Walang limit ang yakap.','hug'],
+]
+
+export function Mood() {
+  const [chosen, setChosen] = useState(0)
+  const [hugs, count] = useState(0)
+  const [name, message, pose] = moods[chosen]
+  return <>
+    <div key={name+hugs} className={'mood '+pose}>
+      <img src={pair} alt="Wesly and Gre together"/>{pose==='peace' && <span>⚘</span>}
+    </div>
+    <p role="status" className="hand">{message}</p>
+    <div className="room-links">{moods.map(([m],i)=>
+      <button key={m} aria-pressed={i===chosen} onClick={()=>setChosen(i)}>{m}</button>)}</div>
+    {name==='Clingy' && <><button className="primary" onClick={()=>count(hugs+1)}>Another hug</button><p>{hugs} ♡</p></>}
+  </>
 }

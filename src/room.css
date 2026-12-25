@@ -24,3 +24,10 @@
 @keyframes love-up { to { transform:translateY(-24px) scale(1.45); opacity:0 } }
 .blush button+button { filter:saturate(2); transform:rotate(9deg) }
 .sleep button { transform:translateY(10%) rotate(-10deg) }
+.mood { width:65%; position:relative; margin:10px auto 20px; animation:arrive .5s }
+.mood span { font-size:44px; color:#bf2360; position:absolute; left:40%; bottom:0 }
+.mood.dance { animation:wiggle .9s infinite }
+.mood.hug img { animation:snuggle 1.3s ease-in-out }
+@keyframes snuggle { 60% { transform:scale(1.15) } }
+.mood.sleep { transform:rotate(-9deg); filter:sepia(.3) }
+.room-links button[aria-pressed=true] { background:#a72952; color:white }
