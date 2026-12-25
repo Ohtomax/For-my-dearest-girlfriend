@@ -43,3 +43,24 @@
 @media(prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important }
 }
+
+/* Keep a playable board and its action together with Safari's toolbars visible. */
+.game-head .chip { flex: none }
+.game-head b { text-align:right }
+.dialog-content:has(.game-head) .intro { margin:8px auto 12px }
+.dialog-content .board { width:min(100%, max(196px, 86svh - 280px)) }
+.dialog-content .board + button { margin-top:10px; min-height:44px; padding:9px }
+@media(max-height:670px) {
+  .dialog-content:has(.game-head) .dialog-head { padding-block:3px }
+  .game-head { margin-bottom:5px }
+  .game-head ~ .field { height:clamp(148px,30svh,192px); margin-block:6px }
+  .game-head ~ .room-links { margin-top:8px }
+}
+@media(max-width:365px) {
+  header:has(.room-tab) .brand { font-size:17px }
+  .room-title h1 { font-size:26px }
+  .room-title .balance { font-size:14px }
+  .room-links button { padding-inline:8px }
+  .dialog-content { padding-inline:15px }
+  .opening .hand { font-size:22px }
+}
