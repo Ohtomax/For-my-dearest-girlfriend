@@ -1,8 +1,8 @@
 # Merry Christmas, Babi
 
-**Personalization draft for Wesly’s approval** · Christmas 2026
+**Approved personalization** · Christmas 2026
 
-Keep the ten chapters and the direct route from the gallery to the letter. Use the existing pink scrapbook palette, with five pink irises in the garden. All text below is proposed wording from Wesly to Gre.
+Keep the ten chapters and the direct route from the gallery to the letter. Use the existing pink scrapbook palette, with five pink irises in the garden. The following text is from Wesly to Gre.
 
 ## Opening and gift
 
@@ -81,7 +81,7 @@ Your Babi, Wesly ♡
 
 Keep “Would you choose me all over again?” and both replies. Under the final photo, show “Merry Christmas, Gre. Sa dinami-dami ng pinindot natin, favorite ko pa rin ’yung swipe na nagpakilala sa ’kin sa ’yo. ♡”
 
-## Implementation and verification after approval
+## Implementation and verification
 
 - [ ] Update the story, captions, quiz, reasons and notes in `src/content.ts`. Keep all nine existing JPEG paths and files.
 - [ ] Connect the new opening, gift and puzzle text in `src/Opening.tsx` and `src/Puzzle.tsx`. Draw the five iris blooms in `src/Extras.tsx` using the current SVG and CSS approach. Preserve keyboard and touch behavior.

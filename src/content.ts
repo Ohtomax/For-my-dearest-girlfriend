@@ -10,13 +10,16 @@ export const story = {
   hint: 'October 2026, Babi. Three weeks into the month. ♡',
   kiss: 'Isa muna dito. Pag magkasama na tayo, may kasamang mahigpit na yakap.',
   letter: [
-    'I tried to pick one favorite picture of us for this little surprise. Then I kept scrolling. Every photo reminded me of something the camera missed.',
-    'The way you look at me right before we both start laughing. How a quick goodbye somehow turns into another ten minutes. That little squeeze of my hand when we’re out walking.',
-    'Ang saya ko na ikaw ang kasama ko. Even on the days when we have nothing planned, I still look forward to the part where I get to tell you about my day and hear about yours.',
-    'So here’s one more thing I want you to know. If we could go back to that first day, I’d still find my way to you. And I’d probably try to hold your hand a little sooner.',
+    'Merry Christmas, Gre! ♡',
+    'Kung may nagsabi sa ’kin nung July 9 na gagawa ako ng website para sa babaeng nakilala ko sa Tinder, siguro ang una kong tanong, “Magugustuhan kaya niya kung pink?”',
+    'Kaya ayan, Babi. Pink na, may bears pa, may mga iris, at siyempre may kailangan ka pang pindot-pindutin. Ang cute mo kasi pag naglalaro ka ng kung anu-anong clicky games. Ngayon, ako naman ’yung gumawa ng isa para sa ’yo.',
+    'Naalala ko ’yung first date natin sa bahay niyo. Tapos sa lahat ng memories natin, ’yung first sleepover natin doon ang gusto kong balikan. Ang saya lang na katabi kita.',
+    'Noong October 21, naging tayo. Dalawang buwan at apat na araw pa lang tayong magkasama ngayong Pasko, pero ang dami ko nang paborito sa ’yo. ’Yung luto mo. ’Yung ngiti mo. ’Yung tawa mong nakakahawa. At oo, pati ’yung pagiging clingy mo. Gustong-gusto ko rin naman na yakap mo ’ko.',
+    'Ako ’yung unang umamin. Ako rin ’yung unang nagsabi ng “I love you.” Kaya bago matapos ’tong letter, uunahan na ulit kita.',
+    'I love you, Babi. Pag natapos mo ’to, pwede bang ako naman ang maging clingy? Gusto kitang yakapin nang matagal.',
   ],
-  signature: 'Always yours',
-  ending: 'In every lifetime, I’d find you and choose you again.',
+  signature: 'Your Babi, Wesly',
+  ending: 'Merry Christmas, Gre. Sa dinami-dami ng pinindot natin, favorite ko pa rin ’yung swipe na nagpakilala sa ’kin sa ’yo. ♡',
 }
 
 export const photos = { kiss: '01-kiss.jpg', puzzle: '02-puzzle.jpg', finale: '09-finale.jpg' }

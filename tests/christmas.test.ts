@@ -22,3 +22,7 @@ test('five iris reasons and six envelopes are personal', () => {
   assert.equal(notes.length,6)
   assert.match(notes[2][1],/Makikinig/)
 })
+test('the Christmas letter is signed by Wesly', () => {
+  assert.match(story.letter.join(' '), /clicky games/)
+  assert.match(story.signature,/Wesly/)
+})
