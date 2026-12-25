@@ -1,8 +1,9 @@
+import { Pairs } from './Pairs'
 import bears from './bears.svg'
 import { useEffect, useRef, useState } from 'react'
 import './arcade.css'
 
-const games = ['Catch My Love','Kiss the Babi']
+const games = ['Catch My Love','Kiss the Babi','Find Our Memories']
 
 export function Arcade() {
   const [game, play] = useState('')
@@ -10,7 +11,9 @@ export function Arcade() {
     <button key={title} className="secondary" onClick={()=>play(title)}>{title}</button>)}</div>
   return <>
     <div className="game-head"><button className="chip" onClick={()=>play('')}>← Games</button><b>{game}</b></div>
-    {game===games[0]?<Catcher/>:<Kisses/>}
+    {game===games[0] && <Catcher/>}
+    {game===games[1] && <Kisses/>}
+    {game===games[2] && <Pairs/>}
   </>
 }
 

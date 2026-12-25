@@ -8,3 +8,7 @@
 .falling.gold { color:#ec9b1c }
 .runner { position:absolute; width:33%; height:35%; background: left center / 200% 100% no-repeat }
 .runner span { position:absolute; right:10%; bottom:8%; font-size:25px; animation:arrive .25s }
+.pairs { margin:16px auto; display:grid; grid-template-columns:repeat(4,1fr); gap:6px }
+.pairs button { position:relative; border-radius:10px; overflow:hidden; background:#b53d62; color:white; font-size:30px; aspect-ratio:1 }
+.pairs img { height:100%; object-fit:cover }
+.pairs small { position:absolute; left:0; bottom:0; background:#65253c; color:white; font-size:12px; padding:2px 5px }
