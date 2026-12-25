@@ -28,3 +28,66 @@ export function Voice({name}:{name:Track}){
     }}>{playing?'Pause message':'Listen to Wesly'}</button>
   </div>
 }
+
+// A user gesture starts each track. Returning from a message never forces playback.
+export function useSound(){
+  const music=file('music')
+  const [taps,switchTaps]=useState(false)
+  const sound=useRef<AudioContext|null>(null)
+  const track=useRef<HTMLAudioElement|null>(null)
+  const [playing,set]=useState(false)
+  const [failed,fail]=useState(false)
+  useEffect(()=>{
+    const player=track.current
+    function stop(){
+      if(document.hidden)document.querySelectorAll('audio').forEach(clip=>clip.pause())
+    }
+    function solo(event:Event){
+      document.querySelectorAll('audio').forEach(clip=>{if(clip!==event.target)clip.pause()})
+    }
+    document.addEventListener('play',solo,true)
+    document.addEventListener('visibilitychange',stop)
+    return ()=>{
+      player?.pause()
+      void sound.current?.close()
+      document.removeEventListener('play',solo,true)
+      document.removeEventListener('visibilitychange',stop)
+    }
+  },[])
+  useEffect(()=>{
+    if(!taps)return
+    function click(event:MouseEvent){
+      if(!(event.target instanceof Element) || !event.target.closest('button'))return
+      const ctx=sound.current
+      if(!ctx || ctx.state!=='running')return
+      const pop=ctx.createOscillator()
+      const gain=ctx.createGain()
+      pop.frequency.setValueAtTime(640,ctx.currentTime)
+      pop.frequency.exponentialRampToValueAtTime(140,ctx.currentTime+.045)
+      gain.gain.setValueAtTime(.035,ctx.currentTime)
+      gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.05)
+      pop.connect(gain).connect(ctx.destination)
+      pop.start()
+      pop.stop(ctx.currentTime+.055)
+    }
+    document.addEventListener('click',click)
+    return ()=>document.removeEventListener('click',click)
+  },[taps])
+  const player=music?<audio loop src={music} ref={track} preload="none" onError={()=>fail(true)}
+    onPlay={()=>set(true)} onPause={()=>set(false)}/>:null
+  const controls=<div className="room-links">
+    {window.AudioContext && <button aria-pressed={taps} onClick={()=>{
+      if(!taps){
+        sound.current??=new AudioContext()
+        void sound.current.resume().catch(()=>switchTaps(false))
+      }
+      switchTaps(!taps)
+    }}>{taps?'Sounds on':'Sounds off'}</button>}
+    {music && !failed && <button onClick={()=>{
+      if(playing)track.current?.pause()
+      else track.current?.play().catch(()=>fail(true))
+    }}>{playing?'Pause music':'Play music'}</button>}
+    {failed && <p>Music unavailable.</p>}
+  </div>
+  return {player,controls}
+}

@@ -3,6 +3,7 @@ import { Quiz, Garden, Counter, Notes } from './Extras'
 import { Memories } from './Memories'
 import { Letter, Finale } from './Letter'
 import { Puzzle } from './Puzzle.tsx'
+import { useSound } from './Audio'
 import { Secret } from './Secrets'
 import { Rewards } from './Rewards'
 import { claim } from './wallet'
@@ -14,6 +15,7 @@ import mail from './mail.svg'
 import { Decorations } from './Decorations'
 
 export default function App() {
+  const {player,controls}=useSound()
   const [state, setState] = useState(() => load())
   const [room, showRoom] = useState(state.chapter === 2)
   const earn=useCallback((id:string)=>setState(current=>{
@@ -40,6 +42,7 @@ export default function App() {
   }, [chapter, room])
 
   return <Rewards.Provider value={{badges:state.badges??[],earn}}>
+    {player}
     <Decorations />
     <header>
       <div className="brand"><img src={mail} alt=""/>A Little Universe of Us</div>
@@ -68,6 +71,7 @@ export default function App() {
     </main>
     <footer>made with love, just for you <span>♡</span></footer>
     {menu && <Dialog title="Our chapters" close={() => setMenu(false)}>
+      {controls}
       <nav>{chapters.map((title, i) => {
         const locked = !state.unlocked.includes(i + 1)
         return <button key={title} disabled={locked || i === 0 && chapter !== 1}
