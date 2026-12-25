@@ -1,3 +1,4 @@
+import { Room } from './Room'
 import { Quiz, Garden, Counter, Notes } from './Extras'
 import { Memories } from './Memories'
 import { Letter, Finale } from './Letter'
@@ -11,31 +12,37 @@ import { Decorations } from './Decorations'
 
 export default function App() {
   const [state, setState] = useState(() => load())
+  const [room, showRoom] = useState(state.chapter === 2)
   const [menu, setMenu] = useState(false)
   const main = useRef<HTMLElement>(null)
   const { chapter } = state
   const go = (to: number) => {
+    showRoom(false)
     setMenu(false)
     setState(current => advance(current, to))
   }
-  const next = () => go(chapter + 1)
+  const next = () => {
+    go(chapter + 1)
+    if (chapter === 1) showRoom(true)
+  }
   useEffect(() => { save(state) }, [state])
   useEffect(() => {
     main.current?.focus({ preventScroll: true })
     window.scrollTo(0, 0)
-  }, [chapter])
+  }, [chapter, room])
 
   return <>
     <Decorations />
     <header>
       <div className="brand"><img src={mail} alt=""/>A Little Universe of Us</div>
+      {chapter > 1 && !room && <button className="room-tab" onClick={()=>showRoom(true)}>Room</button>}
       <button className="chapters" onClick={() => setMenu(true)}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></svg>
         Chapters
       </button>
     </header>
-    <main tabIndex={-1} ref={main} aria-label={chapters[chapter - 1]}>
-      <section key={chapter} className={'paper page-' + chapter}>
+    <main tabIndex={-1} ref={main} aria-label={room ? "Babi’s room" : chapters[chapter - 1]}>
+      {room ? <Room state={state} go={go}/> : <section key={chapter} className={'paper page-' + chapter}>
         {chapter === 1 && <Opening next={next}/>}
         {chapter === 2 && <Gift next={next}/>}
         {chapter === 3 && state.board && <Puzzle board={state.board} next={next}
@@ -48,7 +55,7 @@ export default function App() {
         {chapter === 9 && <Letter next={next}/>}
         {chapter === 10 && <Finale go={go} finished={!!state.finished}
           finish={() => setState(current => ({ ...current, finished: true }))}/>}
-      </section>
+      </section>}
     </main>
     <footer>made with love, just for you <span>♡</span></footer>
     {menu && <Dialog title="Our chapters" close={() => setMenu(false)}>

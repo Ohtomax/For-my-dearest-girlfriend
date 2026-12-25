@@ -1,0 +1,17 @@
+.room { width: min(100%,460px); margin: auto; text-align: center; background: #fff9ee; border: 2px solid #fffcf6; box-shadow: 0 12px 40px #87394926; padding: 16px 12px; border-radius: 24px }
+.room > p { font: 600 22px/1.1 var(--hand); margin: 5px auto 14px; color:#98374e }
+.room .primary { margin-top: 12px }
+.bedroom { position: relative; isolation:isolate; aspect-ratio: 7/6; background: url(./bedroom.svg) center / cover; border-radius: 14px; overflow: hidden; box-shadow: inset 0 0 0 2px #99495835 }
+.room-bears { position:absolute; bottom:39%; left:18%; width:36% }
+.spot { position:absolute; transform:translate(-50%,-50%); display:grid; place-items:center }
+.spot span { background:#fff9ea; color:#bd2956; font-size:16px; line-height:24px; width:26px; border:1px solid #dc6574; border-radius:50%; box-shadow:0 2px 5px #63193866; animation:glint 2.6s infinite }
+@keyframes glint { 50% { box-shadow:0 0 0 5px #fff9d866 } }
+.room-links { display:flex; flex-wrap:wrap; gap:6px; margin-top:16px }
+.room-links button,.chip { padding:6px 10px; flex:auto; border-radius:14px; border:1px solid #efbcbd; background:#ffede7; font:600 14px system-ui; color:#90334a }
+.room-links button:hover,.chip:hover,.chip[aria-pressed=true] { background:#ffd0d9 }
+.room-tab { font:600 15px system-ui; margin-left:auto; color:#932347 }
+@media(max-width:540px) {
+  header:has(.room-tab) .brand { font-size:19px }
+  header:has(.room-tab) .brand img, header:has(.room-tab) .chapters svg { display:none }
+  main:has(.room) { padding:4px 8px }
+}

@@ -1,0 +1,40 @@
+import { useState } from 'react'
+import { Dialog } from './Dialog'
+import { chapters, type Progress } from './progress'
+import bears from './bears.svg'
+import './room.css'
+
+type Props = { state: Progress; go: (chapter: number) => void }
+export function Room({ state, go }: Props) {
+  const [panel, open] = useState('')
+  function visit(chapter: number) {
+    if (state.unlocked.includes(chapter)) go(chapter)
+    else open('A little later')
+  }
+  const spots: [string, number, number, () => void][] = [
+    ['Gift',82,78,()=>visit(2)],
+    ['Photos',58,29,()=>visit(4)],
+    ['Bed',13,63,()=>open('Goodnight')],
+  ]
+  const actions: string[] = []
+  return <div className="room">
+    <h1>Babi’s room</h1>
+    <p>Tap a little heart to explore, Gre.</p>
+    <div className="bedroom">
+      <img className="room-bears" src={bears} alt="Wesly and Gre Bear"/>
+      {spots.map(([label,x,y,click])=><button key={label} aria-label={label} className="spot"
+        style={{left:x+'%',top:y+'%'}} onClick={click}><span>♥</span></button>)}
+    </div>
+    <button className="primary" onClick={()=>go(state.chapter)}>{state.chapter===2?'Open your gift':'Resume story'}</button>
+    <div className="room-links">
+      {actions.map(name=><button key={name} onClick={()=>open(name)}>{name}</button>)}
+      <button onClick={()=>open('Explore')}>Explore room</button>
+    </div>
+    {panel && <Dialog close={()=>open('')} title={panel}>
+      {panel==='Explore' && <nav>{spots.map(([label,,,click])=><button key={label} onClick={click}>{label}</button>)}
+        {[4,6,8,9].map(n=><button key={n} onClick={()=>visit(n)}>{chapters[n-1]}{!state.unlocked.includes(n)&&<small>Locked</small>}</button>)}</nav>}
+      {panel==='Goodnight' && <p className="hand">Pikit na, Babi. Isang goodnight kiss muna. ♡</p>}
+      {panel==='A little later' && <p>Keep going through the story to unlock this surprise.</p>}
+    </Dialog>}
+  </div>
+}
