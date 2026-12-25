@@ -53,3 +53,6 @@
 .h1 { left:39%; top:14% }
 .h2 { left:92%; top:28% }
 .h3 { left:32%; top:88% }
+.scratch { position:relative; margin:18px auto; display:grid; place-items:center; aspect-ratio:2; background:#ffdfe2; border-radius:16px; overflow:hidden }
+.scratch p { padding:12px }
+.scratch canvas { position:absolute; inset:0; width:100%; height:100%; touch-action:none }

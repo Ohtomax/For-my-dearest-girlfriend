@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { RoomSecret, Secret } from './Secrets'
+import { Scratch } from './Scratch'
 import { Shop } from './Shop'
 import { Balance, useRewards } from './Rewards'
 import { Arcade } from './Arcade'
@@ -22,6 +23,7 @@ export function Room({ state, go }: Props) {
   const spots: [string, number, number, () => void][] = [
     ['Window',22,27,()=>open('Night sky')],
     ['Game console',48,85,()=>open('Arcade')],
+    ['Christmas tree',79,45,()=>open('Christmas tree')],
     ['Diary',16,81,()=>open('Diary')],
     ['Gift',82,78,()=>visit(2)],
     ['Photos',58,29,()=>visit(4)],
@@ -56,6 +58,7 @@ export function Room({ state, go }: Props) {
       {panel==='Shop' && <Shop/>}
       {panel==="Babi × 7" && <p className="hand">Pitong pindot, pitong kisses para sa ’yo, Gre!</p>}
       <RoomSecret panel={panel}/>
+      {panel==='Christmas tree' && <Scratch/>}
     </Dialog>}
   </div>
 }

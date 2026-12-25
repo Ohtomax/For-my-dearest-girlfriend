@@ -1,7 +1,7 @@
 const rewards: [RegExp,number][] = [
   [/^gift$/,5], [/^puzzle$/,15], [/^memory[0-5]$/,5], [/^iris[0-4]$/,5],
   [/^(catch|kisses|pairs|grown|bonus[34]|constellation|scratch|hug|name|moon|portrait|hold)$/,10],
-  [/^heart([1-9]|1[0-9]|2[01])$/,10], [/^star[0-7]$/,0], [/^note[0-9]{1,2}$/,0],
+  [/^heart([1-9]|1[0-9]|2[01])$/,10], [/^star[0-7]$/,0], [/^card[12]$/,0], [/^note[0-9]{1,2}$/,0],
 ]
 export const prices=[1,5,5,10,15,20,21]
 function points(id:string){
