@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { story, photos } from './content'
+import { FinalShow } from './FinalShow'
 import { Photo } from './Photo'
 import bears from './bears.svg'
 import mail from './mail.svg'
@@ -16,11 +17,13 @@ export function Letter({ next }: { next: () => void }) {
 
 type Props = { go: (chapter: number) => void; finished: boolean; finish: () => void }
 export function Finale({ go, finished, finish }: Props) {
+  const [show,celebrate]=useState(false)
   const [thinking, setThinking] = useState(false)
+  if(show && !finished)return <FinalShow open={finish}/>
   if (!finished) return <>
     <img className="bears" src={bears} alt=""/>
     <h1>Would you choose me <em>all over again?</em></h1>
-    <button className="primary" onClick={finish}>Yes, always ♡</button>
+    <button className="primary" onClick={()=>celebrate(true)}>Yes, always ♡</button>
     <button className="secondary" onClick={() => setThinking(true)}>Let me think</button>
     {thinking && <p className="hand" role="status">Take your time, love. I’m right here.</p>}
   </>

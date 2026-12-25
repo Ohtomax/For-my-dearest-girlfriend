@@ -1,0 +1,12 @@
+.cinema { position:relative; overflow:hidden; border-radius:16px; aspect-ratio:1; margin:16px auto; background:url(./bedroom.svg) center/cover }
+.cinema:before { content:''; position:absolute; inset:0; background:#33154288; animation:arrive .8s }
+.cinema i { position:absolute; top:-10%; color:white; font-size:21px; animation:snowfall linear infinite }
+@keyframes snowfall { to { transform:translate(-20px,48vh) } }
+.lamps { position:absolute; top:0; left:0; width:100%; color:#fff1ae; text-shadow:0 0 10px #ffba31; font-size:23px; animation:twinkle 1.4s infinite alternate }
+@keyframes twinkle { from { opacity:.5 } }
+.shot { position:absolute; width:62%; top:11%; left:19%; background:white; padding:3%; font:600 21px var(--hand); transform:rotate(-5deg); opacity:0; animation:photo-in 2.2s ease-in-out }
+.shot img { aspect-ratio:1; object-fit:cover }
+@keyframes photo-in { 0% { transform:translateY(60px) rotate(6deg) } 15%,82% { opacity:1 } 100% { opacity:0;transform:translateY(-30px) rotate(3deg) } }
+.cuddle { position:absolute; inset:50% 10% auto; filter:drop-shadow(0 2px 2px #5e3349) }
+.cuddle img { animation:reunite 1.3s 12.7s both }
+@keyframes reunite { 0% { opacity:0;transform:translateY(30px) scale(.7) } 70% { transform:scale(1.05) } }
