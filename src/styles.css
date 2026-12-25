@@ -173,7 +173,7 @@ article .hand { font-size: 32px }
 .garden { display: flex; align-items: flex-end; justify-content: center; margin: 32px 0 24px; border-bottom: 2px solid #a7bb8b }
 .garden button { width: 20%; padding: 0 2px }
 .garden svg { width: 100%; fill: #ffb0bd; stroke: #b3425d; overflow: visible }
-.garden button:nth-child(even) svg { fill: #ffcdac; transform-origin: bottom; transform: scaleY(.88) }
+.garden button:nth-child(even) svg { fill: #e6b0eb; transform-origin: bottom; transform: scaleY(.88) }
 .garden g { transform-origin: 32px 32px; transform: scale(.68); transition: transform .5s }
 .garden .bloomed g { transform: scale(1) rotate(72deg) }
 .garden [aria-pressed=true] g { fill: #f9788c }

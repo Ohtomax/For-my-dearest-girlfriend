@@ -44,9 +44,11 @@ export function Garden({ next }: Props) {
         }}>
         <svg viewBox="0 0 64 112" aria-hidden="true">
           <path d="M32 110V35M32 95Q7 84 7 62Q31 69 32 95M32 86Q53 78 56 58Q35 63 32 86" fill="#98b47a" stroke="#567652"/>
-          <g>{[0,72,144,216,288].map(angle =>
-            <ellipse key={angle} transform={'rotate(' + angle + ' 32 32)'} cx="32" cy="18" rx="11" ry="15"/>)}
-            <circle cx="32" cy="32" r="9" fill="#ffd67a"/>
+          <g>
+            <path d="M32 36C-2 30 6 2 23 17C20 0 39-4 41 17C58 2 66 30 32 36" />
+            <path d="M32 34Q17 15 32 7Q47 15 32 34" fill="#ffe2ec"/>
+            <path d="M32 32C13 21 -8 48 11 52Q20 55 26 42C14 65 50 65 38 42Q44 55 53 52C72 48 51 21 32 32" fill="#dc8ec4"/>
+            <path d="M20 39L32 33L44 39M32 33V46" stroke="#ffdc79" strokeWidth="4"/>
           </g>
         </svg>
       </button>)}</div>

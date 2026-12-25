@@ -37,18 +37,18 @@ export const quiz = [
 ]
 
 export const reasons = [
-  'You know exactly when I need a hug.',
-  'You send me things because you know they’ll make me laugh.',
-  'You notice the little things I forget to tell you.',
-  'You make even a long wait feel like a date.',
-  'You make it easy for me to be myself.',
+  'Ang sarap ng luto mo, Babi. Pwede pa bang humingi ng second serving?',
+  'I love your lips. Kaya hirap akong makuntento sa isang kiss lang.',
+  'Ang cute mo pag clingy ka. Gusto ko rin namang lagi kang malapit sa ’kin.',
+  'I love your hugs. Pag yakap mo ’ko, gusto ko munang manatili diyan.',
+  'Paborito kong marinig ’yung tawa mo. Minsan tumatawa na rin ako dahil lang sa ’yo.',
 ]
 
 export const notes = [
-  ['You miss me', 'Close your eyes for a second. Imagine my arms around you and my chin resting on your head. I miss you too.'],
-  ['You’re sad', 'You don’t have to cheer up for me. I’m happy to sit with you, even in the quiet.'],
-  ['You’re mad at me', 'I love you. When you’re ready, I want to hear what hurt and what I can do better.'],
-  ['You can’t sleep', 'Let tomorrow wait its turn. I’m sending a goodnight kiss for each eyelid. Sweet dreams, love.'],
-  ['You need courage', 'One little step is enough for today. I’ve seen how hard you try, and I’m proud of you.'],
-  ['You need a little love', 'You’re the first person I want to tell when something good happens. I’m so lucky I get to love you.'],
+  ['You miss me', 'Babi, kunwari yakap kita ngayon. Tapos pag nagkita tayo, singilin mo ’ko ng totoong hug. May kiss pang kasama.'],
+  ['You’re sad', 'Dito lang ako, Babi. Kahit wala ka munang gustong sabihin, pwede naman tayong magyakapan lang.'],
+  ['You’re mad at me', 'Babi, alam kong minsan makulit pa rin ako kahit upset ka na. Pahinga muna sa pangungulit. Makikinig ako pag ready ka na.'],
+  ['You can’t sleep', 'Isang goodnight kiss sa noo, isa sa pisngi, tapos isa pa kasi Babi kita. Pikit na, love.'],
+  ['You need courage', 'Isa-isa lang, Babi. Kahit maliit na step muna today, proud ako sa ’yo.'],
+  ['You need a little love', 'Gre, kung katabi kita ngayon, yayakapin muna kita nang mahigpit. Tapos sasabihin ko sa ’yo nang malapit na malapit, mahal na mahal kita.'],
 ]
