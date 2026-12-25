@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Dialog } from './Dialog'
 import { chapters, type Progress } from './progress'
-import bears from './bears.svg'
+import { Bears } from './Bears'
 import './room.css'
 
 type Props = { state: Progress; go: (chapter: number) => void }
@@ -21,7 +21,7 @@ export function Room({ state, go }: Props) {
     <h1>Babi’s room</h1>
     <p>Tap a little heart to explore, Gre.</p>
     <div className="bedroom">
-      <img className="room-bears" src={bears} alt="Wesly and Gre Bear"/>
+      <Bears/>
       {spots.map(([label,x,y,click])=><button key={label} aria-label={label} className="spot"
         style={{left:x+'%',top:y+'%'}} onClick={click}><span>♥</span></button>)}
     </div>
