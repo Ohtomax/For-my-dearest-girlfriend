@@ -59,6 +59,6 @@ Before accepting any new game, repeat the phone checks and test on physical iPho
 
 ## Boundaries and state
 
-- Use React, TypeScript, Vite and CSS. Use Pointer Events for dragging. Use only optional local recordings, user-provided music and opt-in sound effects. No backend, remote assets, analytics, credentials or deployment.
+- Use React, TypeScript, Vite and CSS. Use Pointer Events for dragging. Use only optional local recordings, user-provided music and opt-in sound effects. Optional camera access is video only, initiated by the user and held in memory. No backend, remote assets, analytics, credentials or deployment.
 - Store only versioned progress in localStorage. Resume the last chapter and retain unlocked chapters and tile order. Ignore invalid saves and keep working in memory if storage is unavailable. Replay clears only this story's progress. Never persist guesses.
-- The date is a playful gate. Bundled text and photos can be inspected by anyone with access. Keep personal JPEGs out of Git by default. Exclude publishing and personal media collection from this work.
+- The date is a playful gate. Bundled text and photos can be inspected by anyone with access. Keep personal JPEGs out of Git by default. Exclude publishing and transmission of personal media. See the [approved 3D and camera plan](superpowers/plans/2026-12-26-playroom.md).

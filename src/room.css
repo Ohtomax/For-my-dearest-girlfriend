@@ -71,3 +71,5 @@ summary { padding:12px; min-height:44px; font-weight:600; cursor:pointer }
 .voice { margin-top:12px }
 .bedroom .pillow-note { position:absolute; width:15%; left:32%; top:61.5%; transform:rotate(9deg); pointer-events:none }
 .bedroom .flowerpot { position:absolute; width:13%; left:58.5%; top:46%; pointer-events:none; stroke:#873f54 }
+.dollhouse { position:relative; aspect-ratio:7/6; border-radius:18px; overflow:hidden; background:radial-gradient(ellipse at 50% 75%,#be738b85,transparent 58%),linear-gradient(145deg,#ffe3cd,#f6bcd3); touch-action:none }
+.dollhouse .reset-view { position:absolute; bottom:4px; right:4px; font-size:12px }

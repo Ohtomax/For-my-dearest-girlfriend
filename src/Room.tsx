@@ -1,5 +1,5 @@
 import { Voice } from './Audio'
-import { useState } from 'react'
+import { Component, Suspense, lazy, useState, useCallback, type ReactNode } from 'react'
 import { RoomSecret, Secret } from './Secrets'
 import { Scratch } from './Scratch'
 import { Collection } from './Collection'
@@ -17,9 +17,19 @@ import { chapters, type Progress } from './progress'
 import { Bears, Mood } from './Bears'
 import './room.css'
 
+const Dollhouse=lazy(()=>import('./Dollhouse'))
+class SafeRoom extends Component<{children:ReactNode;fail:()=>void}>{
+  state={failed:false}
+  static getDerivedStateFromError(){return {failed:true}}
+  componentDidCatch(){this.props.fail()}
+  render(){return this.state.failed?null:this.props.children}
+}
+
 type Props = { state: Progress; go: (chapter: number) => void }
 export function Room({ state, go }: Props) {
   const {earn}=useRewards()
+  const [flat,switchView]=useState(()=>!window.WebGL2RenderingContext)
+  const fail=useCallback(()=>switchView(true),[])
   const [nameTaps,tap]=useState(0)
   const [panel, open] = useState('')
   function visit(chapter: number) {
@@ -43,7 +53,10 @@ export function Room({ state, go }: Props) {
       tap(nameTaps+1)
       if(nameTaps%7===6){earn("name");open("Babi × 7")}
     }}>Babi’s room</button></h1><Balance/></div>
-    <p>Tap a little heart to explore, Gre.</p>
+    <p>{flat?'Tap a little heart to explore, Gre.':'Drag to turn · Pinch to zoom'}</p>
+    {!flat?<SafeRoom fail={fail}><Suspense fallback={<div className="bedroom" aria-label="Loading room"/>}>
+      <Dollhouse fail={fail}/>
+    </Suspense></SafeRoom>:
     <div className="bedroom">
       <Bears/>
       <img className="pillow-note" src={mail} alt=""/>
@@ -56,10 +69,11 @@ export function Room({ state, go }: Props) {
       <Secret number={1}/><Secret number={2}/><Secret number={3}/>
       {spots.map(([label,x,y,click])=><button key={label} aria-label={label} className="spot"
         style={{left:x+'%',top:y+'%'}} onClick={click}><span>♥</span></button>)}
-    </div>
+    </div>}
     <button className="primary" onClick={()=>go(state.chapter)}>{state.chapter===2?'Open your gift':'Resume story'}</button>
     <Voice name="01-welcome"/>
     <div className="room-links">
+      <button onClick={()=>switchView(!flat)}>{flat?'Try 3D':'2D room'}</button>
       {actions.map(name=><button key={name} onClick={()=>open(name)}>{name}</button>)}
       <button onClick={()=>open('Explore')}>Explore room</button>
     </div>
