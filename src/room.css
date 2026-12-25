@@ -44,3 +44,5 @@
 @keyframes shoot { to { transform:translate(360px,145px); opacity:0 } }
 .room-title { display:flex; align-items:center; justify-content:center; gap:12px }
 .balance { display:inline-block; font:600 16px system-ui; color:#a72d4b; border-radius:24px; background:#ffdee3; padding:4px 10px; white-space:nowrap }
+.receipt { background:#ffe4e5; padding:12px; margin:10px auto; border-radius:16px }
+.receipt img { max-height:26svh; object-fit:contain }

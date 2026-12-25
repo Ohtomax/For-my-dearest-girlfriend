@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Shop } from './Shop'
 import { Balance } from './Rewards'
 import { Arcade } from './Arcade'
 import { Sky } from './Sky'
@@ -23,7 +24,7 @@ export function Room({ state, go }: Props) {
     ['Photos',58,29,()=>visit(4)],
     ['Bed',13,63,()=>open('Goodnight')],
   ]
-  const actions: string[] = ['Arcade','My mood']
+  const actions: string[] = ['Arcade','My mood','Shop']
   return <div className="room">
     <div className="room-title"><h1>Babi’s room</h1><Balance/></div>
     <p>Tap a little heart to explore, Gre.</p>
@@ -46,6 +47,7 @@ export function Room({ state, go }: Props) {
       {panel==='Diary' && <Diary/>}
       {panel==='Night sky' && <Sky/>}
       {panel==='Arcade' && <Arcade/>}
+      {panel==='Shop' && <Shop/>}
     </Dialog>}
   </div>
 }

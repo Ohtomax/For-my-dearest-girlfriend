@@ -3,7 +3,9 @@ const rewards: [RegExp,number][] = [
   [/^(catch|kisses|pairs|grown|bonus[34]|constellation|scratch|hug|name|moon|portrait|hold)$/,10],
   [/^heart([1-9]|1[0-9]|2[01])$/,10], [/^star[0-7]$/,0], [/^note[0-9]{1,2}$/,0],
 ]
+export const prices=[1,5,5,10,15,20,21]
 function points(id:string){
+  if(/^buy[0-6]$/.test(id))return -prices[Number(id[3])]
   return rewards.find(([pattern])=>pattern.test(id))?.[1]
 }
 export function balance(items:string[]){
