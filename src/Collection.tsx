@@ -1,4 +1,5 @@
 import { hidingPlaces } from './Secrets'
+import { SavedNotes } from './Jar'
 import { gifts } from './Shop'
 import { useRewards } from './Rewards'
 
@@ -24,5 +25,6 @@ export function Collection(){
     <p>Try the room title seven times, tap both bears, then hold one for three seconds.</p>
     <h2>Shop gifts · {owned.length}/{gifts.length}</h2>
     {owned.map(([title,message])=><details key={title}><summary>{title}</summary>{message}</details>)}
+    <SavedNotes/>
   </div>
 }

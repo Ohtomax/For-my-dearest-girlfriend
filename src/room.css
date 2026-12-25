@@ -62,3 +62,4 @@
 .album .earned { background:#a03357; color:white }
 .album p { margin-top:12px }
 summary { padding:12px; min-height:44px; font-weight:600; cursor:pointer }
+.jar { font:600 26px var(--hand); color:var(--rose) } .jar svg { width:174px; stroke:#88455b }
