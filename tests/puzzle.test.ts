@@ -27,3 +27,12 @@ test('damaged tile saves cannot load an unsolvable puzzle', () => {
   }
   assert.deepEqual(load(() => JSON.stringify({...save, board: sorted})).board, sorted)
 })
+
+test('bonus 4 by 4 puzzles do not change main board validation', () => {
+  const tiles=shuffle(4)
+  assert.equal(tiles.length,16)
+  assert.equal(validBoard(tiles),false)
+  assert.equal(solved(tiles),false)
+  assert.equal(swap(tiles,0,15)[0],tiles[15])
+  assert.equal(solved(Array.from({length:16},(_,i)=>i)),true)
+})

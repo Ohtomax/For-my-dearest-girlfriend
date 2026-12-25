@@ -1,9 +1,10 @@
+import { BonusPuzzle } from './Puzzle.tsx'
 import { Pairs } from './Pairs'
 import bears from './bears.svg'
 import { useEffect, useRef, useState } from 'react'
 import './arcade.css'
 
-const games = ['Catch My Love','Kiss the Babi','Find Our Memories']
+const games = ['Catch My Love','Kiss the Babi','Find Our Memories','Photo puzzles']
 
 export function Arcade() {
   const [game, play] = useState('')
@@ -14,6 +15,7 @@ export function Arcade() {
     {game===games[0] && <Catcher/>}
     {game===games[1] && <Kisses/>}
     {game===games[2] && <Pairs/>}
+    {game===games[3] && <BonusPuzzle/>}
   </>
 }
 
