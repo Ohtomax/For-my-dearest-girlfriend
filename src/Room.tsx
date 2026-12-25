@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Sky } from './Sky'
 import { Diary } from './Diary'
 import { Dialog } from './Dialog'
 import { chapters, type Progress } from './progress'
@@ -13,6 +14,7 @@ export function Room({ state, go }: Props) {
     else open('A little later')
   }
   const spots: [string, number, number, () => void][] = [
+    ['Window',22,27,()=>open('Night sky')],
     ['Diary',16,81,()=>open('Diary')],
     ['Gift',82,78,()=>visit(2)],
     ['Photos',58,29,()=>visit(4)],
@@ -39,6 +41,7 @@ export function Room({ state, go }: Props) {
       {panel==='A little later' && <p>Keep going through the story to unlock this surprise.</p>}
       {panel==='My mood' && <Mood/>}
       {panel==='Diary' && <Diary/>}
+      {panel==='Night sky' && <Sky/>}
     </Dialog>}
   </div>
 }

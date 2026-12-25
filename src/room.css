@@ -36,3 +36,9 @@
 .diary h2 { margin:15px 0 6px; color:var(--rose) }
 @keyframes turn { from { transform:perspective(700px) rotateY(-65deg); opacity:0 } }
 .room-links button:disabled { opacity:.5 }
+.night { position:relative; overflow:hidden; margin:0 auto 20px; border-radius:16px; aspect-ratio:1; background:radial-gradient(ellipse at bottom,#a85880,#412856 58%,#25193d) }
+.night button { position:absolute; color:#fff8e2; font-size:30px; transform:translate(-50%,-50%) }
+.night [aria-pressed=true] { color:#ffe284; text-shadow:0 0 12px gold }
+.night svg { stroke:#ffcda5; stroke-width:.6; fill:#ff7f911f }
+.night i { position:absolute; top:0; left:0; color:white; animation:shoot 2s infinite }
+@keyframes shoot { to { transform:translate(360px,145px); opacity:0 } }
