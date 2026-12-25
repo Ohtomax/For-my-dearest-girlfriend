@@ -2,6 +2,12 @@
 
 **Status** — Approved for implementation. This is a mobile-first, frontend-only gift for one recipient, designed for a five-to-ten-minute first visit.
 
+## Christmas expansion
+
+The [six-phase plan](superpowers/plans/2026-12-25-universe.md) implements the approved expansion. [Gre’s Christmas copy](CHRISTMAS.md) replaces generic sample wording below. The room opens after the correct date. The gift, main puzzle, six memories, letter and finale remain a continuous route. The room is always available after unlocking. Side activities never require points, payment or microphone access.
+
+Award 5 hearts for the gift, 15 for the main puzzle, 5 per memory and iris, 10 per arcade win or secret. Count unique accomplishments once. Hidden hearts and collections survive refresh. Replay starts a new story and clears its discoveries. Saved progress stays in the same browser only.
+
 ## Story
 
 | Chapter | Interaction and completion |
@@ -32,7 +38,7 @@ The primary target is Gre’s iPhone 16 Plus in portrait Safari. Design games fo
 
 Every required action must work with one finger in portrait orientation. Keep controls reachable on a 320 × 568 screen, allow normal scrolling outside game surfaces and retain the puzzle order across rotation and reload. Keep the direct route to the letter open after the puzzle. Points, timers and device permissions must never block it.
 
-### Proposed additions, pending approval
+### Approved additions
 
 | Interaction | Phone controls |
 | --- | --- |
@@ -51,6 +57,6 @@ Before accepting any new game, repeat the phone checks and test on physical iPho
 
 ## Boundaries and state
 
-- Use React, TypeScript, Vite and CSS. Use Pointer Events for dragging. No backend, remote assets, analytics, audio, credentials or deployment.
+- Use React, TypeScript, Vite and CSS. Use Pointer Events for dragging. Use only optional local recordings, user-provided music and opt-in sound effects. No backend, remote assets, analytics, credentials or deployment.
 - Store only versioned progress in localStorage. Resume the last chapter and retain unlocked chapters and tile order. Ignore invalid saves and keep working in memory if storage is unavailable. Replay clears only this story's progress. Never persist guesses.
 - The date is a playful gate. Bundled text and photos can be inspected by anyone with access. Keep personal JPEGs out of Git by default. Exclude publishing and personal media collection from this work.
