@@ -23,8 +23,31 @@ The direct route preserves the original surprise. Chapters 5–8 are optional, a
 
 - Use a warm ivory scrapbook with burgundy ink, rose accents, paper texture, handwritten captions, ribbon and small gold stars. Keep body text readable with system fonts. Use CSS for original decorations and transitions.
 - Support screens from 320 CSS pixels wide, 44-pixel minimum touch targets, safe-area padding, keyboard access, visible focus and reduced motion. Keep scrolling available outside the puzzle. Enlarged photos and notes close by button or Escape and restore focus.
-- Keep names, date, hint, captions, quiz, reasons, notes, letter and signature in `src/content.ts`. Use clearly documented sample content and the demo date `2024-02-14` until personalized. Render text as plain text. No real relationship details are assumed.
+- Keep names, date, hint, captions, quiz, reasons, notes, letter and signature in `src/content.ts`. Use October 21, 2026 for the unlock date and relationship counter. Render text as plain text.
 - Use the nine fixed JPEG names in the [photo guide](../public/photos/README.md). Supply labeled, replaceable sample images without people. Preserve any pictures already supplied. A missing image gets a local fallback. The puzzle fallback must still have nine distinguishable regions. Load later pictures on demand.
+
+## Phone playability
+
+The primary target is Gre’s iPhone 16 Plus in portrait Safari. Design games for the space available with the browser controls visible. Keep the full board and essential play controls in view together. Check the home indicator, Dynamic Island and changing toolbar height on a physical phone.
+
+Every required action must work with one finger in portrait orientation. Keep controls reachable on a 320 × 568 screen, allow normal scrolling outside game surfaces and retain the puzzle order across rotation and reload. Keep the direct route to the letter open after the puzzle. Points, timers and device permissions must never block it.
+
+### Proposed additions, pending approval
+
+| Interaction | Phone controls |
+| --- | --- |
+| Bedroom and bears | Tap objects or choose them from a labeled list. Tap both bears in sequence to hug. |
+| Heart catcher and moving bear | Slide a finger or tap a lane. Include a relaxed mode, pause when interrupted and keep a visible exit. |
+| Scratch cards, timeline and hidden surprises | Rub or swipe with one finger. Offer Reveal and Next buttons. No required shaking, simultaneous touches or long presses. |
+| Photobooth and voice notes | Use the existing photos. Offer tap-to-place stickers and an image preview. Start audio on a tap and keep the message readable without sound. |
+
+### Verification
+
+All ten existing chapters passed Playwright’s iPhone 16 Plus profile in WebKit at 430 × 739 CSS pixels and a full-height check at 430 × 932. The puzzle and preview button fit in portrait. Rotating to 814 × 380 and back preserved tile order. Landscape may require vertical scrolling. Chromium passed at the same sizes, including simulated touch dragging. These checks do not replace testing on a physical iPhone.
+
+The existing ten chapters passed touch emulation in Chromium and WebKit at 320 × 568, 360 × 800 and 390 × 844. Checks covered tap-to-swap, rotation, reload, opening notes, reaching the letter and replay. Chromium also passed touch dragging, cancellation and off-board drops. These results cover the existing story only.
+
+Before accepting any new game, repeat the phone checks and test on physical iPhone Safari and Android Chrome. Check play with one thumb, app switching, reduced motion and an interrupted gesture.
 
 ## Boundaries and state
 

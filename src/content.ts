@@ -1,8 +1,8 @@
 // Personalize these before sharing. The date is YYYY-MM-DD in the viewer's local time.
 export const story = {
   name: 'my love',
-  start: '2024-02-14',
-  hint: 'Valentine’s Day, 2024 ♡',
+  start: '2026-10-21',
+  hint: 'October 2026, Babi. Three weeks into the month. ♡',
   kiss: 'If I could kiss you through the screen, I would.',
   letter: [
     'I tried to pick one favorite picture of us for this little surprise. Then I kept scrolling. Every photo reminded me of something the camera missed.',
