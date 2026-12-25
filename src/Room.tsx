@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { RoomSecret, Secret } from './Secrets'
 import { Scratch } from './Scratch'
+import { Collection } from './Collection'
 import { Shop } from './Shop'
 import { Balance, useRewards } from './Rewards'
 import { Arcade } from './Arcade'
@@ -29,7 +30,7 @@ export function Room({ state, go }: Props) {
     ['Photos',58,29,()=>visit(4)],
     ['Bed',13,63,()=>open('Goodnight')],
   ]
-  const actions: string[] = ['Arcade','My mood','Shop']
+  const actions: string[] = ['Arcade','My mood','Shop','Collection']
   return <div className="room">
     <div className="room-title"><h1><button className="room-name" onClick={()=>{
       tap(nameTaps+1)
@@ -59,6 +60,7 @@ export function Room({ state, go }: Props) {
       {panel==="Babi × 7" && <p className="hand">Pitong pindot, pitong kisses para sa ’yo, Gre!</p>}
       <RoomSecret panel={panel}/>
       {panel==='Christmas tree' && <Scratch/>}
+      {panel==='Collection' && <Collection/>}
     </Dialog>}
   </div>
 }

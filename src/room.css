@@ -56,3 +56,9 @@
 .scratch { position:relative; margin:18px auto; display:grid; place-items:center; aspect-ratio:2; background:#ffdfe2; border-radius:16px; overflow:hidden }
 .scratch p { padding:12px }
 .scratch canvas { position:absolute; inset:0; width:100%; height:100%; touch-action:none }
+.album h2 { font-size:22px; margin:18px 0 10px }
+.album progress { accent-color:#bb3863 }
+.album span { display:inline-block; margin:3px; font-size:14px; padding:5px 10px; border-radius:10px; background:#f6e8e0 }
+.album .earned { background:#a03357; color:white }
+.album p { margin-top:12px }
+summary { padding:12px; min-height:44px; font-weight:600; cursor:pointer }
